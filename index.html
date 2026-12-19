@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.18 · म्यारिज</title>
+<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.19 Mobile · म्यारिज</title>
 <style>
 :root{color-scheme:dark;--bg:#081f20;--surface:#12332f;--line:#35625a;--gold:#f3c77c;--text:#f4f2e5;--muted:#9bb9ac;--green:#74d79e;--red:#b82c3e;--felt:#17694e;--shadow:0 16px 40px #00191580}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23564a 0,#0b2827 45%,#071c1e 100%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}button,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid transparent;transition:transform .15s,background .15s,border .15s}button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}button:focus-visible,select:focus-visible{outline:3px solid #f8d694;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}button:active:not(:disabled){transform:translateY(1px)}button[hidden],section[hidden],div[hidden]{display:none!important}
@@ -608,7 +608,7 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 .traditional-card .minimalist-face .card-index i{display:flex;align-items:center;justify-content:center;width:24cqw;height:24cqw;line-height:1;font-style:normal}
 .traditional-card .minimalist-face .card-index i svg{display:block;width:100%;height:100%;fill:currentColor}
 .traditional-card .central-suit{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-family:Arial,Helvetica,sans-serif;font-size:64cqw;line-height:1;font-weight:700;color:inherit;pointer-events:none}
-/* V10.18 — lower-weighted fan-deck composition. */
+/* V10.19 — lower-weighted fan-deck composition. */
 .traditional-card:not(.selected):has(.minimalist-face),
 .hero-card.traditional-card:has(.minimalist-face),
 .pile button.traditional-card:has(.minimalist-face){
@@ -651,23 +651,211 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 /* Keep the discard rank and both suit symbols in the same ink as the hand. */
 #discardPile.traditional-card.red,
 .flight-card.traditional-card.red{color:#e31325;-webkit-text-fill-color:currentColor}
-</style><meta name="application-version" content="10.18"></head>
+</style><meta name="application-version" content="10.19"><style>html{-webkit-text-size-adjust:100%}
+#phoneMenu{display:none}
+@media(max-width:700px),(max-height:599px) and (orientation:landscape){
+ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .game-heading{min-height:46px;padding:4px 8px;flex-wrap:wrap;gap:5px}
+ .heading-left{flex:1;min-width:0;gap:7px}
+ #tableTitle{font-size:15px}
+ #roundLabel{display:flex;font-size:10px;flex-wrap:wrap;gap:3px}
+ #phoneMenu{display:block}
+ .game-heading .btn,#gameCoins{min-height:38px;font-size:12px;padding:6px 10px}
+ #phoneMenu[aria-expanded=false]+.game-controls{display:none}
+ .game-controls{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+ .game-stage{padding:0 6px;overflow:visible}
+ .arena{padding:9px 2px 3px;min-height:0}
+ .player-row{gap:3px}
+ .player-row .player{min-width:0;gap:2px;padding-top:0!important}
+ .avatar{width:32px;height:32px;font-size:18px}
+ .player-name{padding:2px 4px}
+ .public-moves{gap:2px;line-height:1.2}
+ .middle{gap:6px;padding-top:5px}
+ .piles{gap:clamp(10px,5vw,24px)}
+ .pile{min-width:0;gap:4px}
+ .pile button{width:clamp(49px,14vw,65px)}
+ .turn-row{position:relative;z-index:2;flex-wrap:wrap}
+ #drawClock{font-size:12px}
+ #v10Draw{width:100%;gap:6px;flex-wrap:nowrap}
+ #v10Draw button{flex:1;min-width:0;max-width:210px;padding:5px;font-size:12px;min-height:42px}
+ .draw-caption,.v10-badge{display:none}
+ .hand-panel{min-width:0;padding:3px 0}
+ .hand-header,.hand-metrics,.player-self{gap:4px;flex-wrap:wrap}
+ .hand-header{padding:4px;min-height:36px}
+ .hand-title{font-size:0}
+ .hand-title span{font-size:11px}
+ .v10-tools{margin:3px 0;gap:4px;justify-content:center}
+ .v10-tools button{flex:1;min-height:38px;padding:4px 2px;font-size:11px;white-space:nowrap}
+ #v10Drop{flex:1 0 100%;min-height:32px;padding:3px}
+ #hand{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 0 4px;gap:4px 3px;min-height:0}
+ #hand .hand-card{margin:0;width:100%!important;min-height:0;height:auto;aspect-ratio:.69;border-radius:5px;user-select:none;-webkit-touch-callout:none}
+ #hand .hand-card:not(.selected):hover{transform:none}
+ .hand-actions{display:flex;flex-direction:column-reverse;gap:4px;padding:4px}
+ .hand-actions .group{display:flex;flex-wrap:nowrap;width:100%;gap:4px}
+ .hand-actions .btn{flex:1;padding:4px;min-height:38px;font-size:12px}
+ #throwBtn{flex:1.25;min-height:44px}
+ .modal-backdrop{padding:10px}
+ .modal{width:100%;max-height:92dvh;overflow:auto;padding:14px}
+ .modal select,.modal input{font-size:16px}
+ .modal-actions:empty{display:none}
+ .opening-cards .mini-face.traditional-card{width:clamp(42px,14vw,60px)}
+ .log{flex-wrap:wrap}
+ .topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:6px 0}
+ .top-actions{flex-wrap:wrap;gap:4px}
+ .hero{min-height:0;padding:20px 15px}
+ .hero-copy h1{font-size:32px}
+ .mode{min-height:0}
+}
+@media(orientation:landscape) and (max-height:599px){
+ .game-stage{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:start;gap:8px}
+ .felt{inset:10px 0;border-radius:32px;border-width:6px}
+ .arena{padding:10px 3px}
+ .hand-panel{grid-column:2}
+ .log{grid-column:1/-1}
+ #hand{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .hand-actions{flex-direction:row;flex-wrap:wrap}
+ .hand-actions .group{flex:1 1 215px}
+ .hand-actions .btn{font-size:11px}
+ .avatar{height:25px;width:25px;font-size:15px}
+ .piles{gap:10px}
+ .pile button{width:46px}
+ .player-name,.player-detail,.player-score{font-size:9px}
+ .v10-tools button{min-height:32px}
+ .game-heading{min-height:40px}
+}
+</style><style>body.game-active{--wood:#a75d2c;--cloth:#088459;--shade:#014632;background:repeating-linear-gradient(100deg,#ffffff03 0 1px,transparent 2px 6px),radial-gradient(ellipse at 50% 32%,#30404b,#101c25 85%);color:#fff6df}
+body[data-table=himalaya]{--cloth:#307899;--shade:#133b57}
+body[data-table=newari]{--cloth:#984358;--shade:#531f32}
+#game [hidden],#game .game-controls,#game .heading-left>div,#game .log,#game .table-insignia,#game .hand-title,#game .status-line,#game .arena-message,#game .draw-caption,#game .meld-panel,#game .v10-tools,#game #v10Draw,#game #sortSuit,#game #sortRank,#game:not(.knows) .pile:last-child,#game:not(.throwing) #throwBtn,#game:not(.throwing) #declareBtn,#game.finished .turn-row,#game.finished .hand-actions{display:none!important}
+#game{position:relative;isolation:isolate;--face:clamp(34px,10dvh,70px);--bar:clamp(44px,8dvh,68px);--card:clamp(42px,min(9vw,18dvh),124px)}
+#game .game-heading{position:absolute;inset:6px 8px auto;z-index:8;pointer-events:none;border:0;box-shadow:none;background:none;min-height:0;padding:0;display:flex;justify-content:space-between}
+#game .heading-left{display:flex;gap:4px}
+#game .game-heading button{pointer-events:auto;display:grid;place-items:center;padding:0;min-height:34px;min-width:34px;border-radius:50%;border:1px solid #ffedbe40;background:#0c1826df;color:#ffe5b2;font-size:18px}
+#game #boardLog{font-size:12px}
+#game #leaveBtn{font:28px/1 Georgia}
+#game .game-stage{display:flex;flex-direction:column;padding:0;overflow:visible;gap:0}
+#game .felt{position:absolute;inset:calc(var(--face)*.66) 1.7% 4%;border-radius:45% / 48%;border:clamp(8px,1.6vw,25px) solid transparent;background:radial-gradient(ellipse,var(--cloth),var(--shade) 96%) padding-box,linear-gradient(160deg,#eca05d,#71391f 29%,#c67c43 48%,#85401b 77%,#de995c) border-box;box-shadow:inset 0 0 0 3px #03271ec9,inset 0 0 35px #00130ce0,0 0 0 2px #efb46988,0 10px 22px #0009;transform:none;pointer-events:none}
+#game .felt:after{inset:5%;border:1px solid #ffeab344;border-radius:inherit}
+#game .arena{display:flex;flex:1;flex-direction:column;padding:0;min-height:0;gap:0;overflow:visible}
+#bots{display:flex;width:77%;margin:0 auto;justify-content:space-evenly;align-items:flex-start;padding:7px 0 0;gap:0;z-index:4}
+#bots .player{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;background:none;border:none;padding:0!important;box-shadow:none;position:relative}
+#bots .player:is(:first-child,:last-child):not(:only-child){transform:translateY(clamp(14px,6dvh,65px))}
+.seat{display:flex;position:relative;flex-direction:column;align-items:center;background:none;border:none;padding:0;color:#fff;line-height:1.1}
+#bots .avatar,#game #mySeat{position:relative;display:block;padding:0;width:var(--face);height:var(--face);border-radius:50%;overflow:hidden;border:2px solid #ecc27a;box-shadow:0 2px 6px #0009;outline:0}
+#bots .avatar svg,#mySeat svg{display:block;width:100%;height:100%}
+#bots .active .avatar{box-shadow:0 0 0 3px #5affbd,0 0 15px #42ffc3}
+.seat-info{display:flex;gap:5px;align-items:center;justify-content:center;padding:4px 8px;background:#101f2bf5;color:#fff5dd;border:1px solid #bc9756;border-radius:14px;position:relative;margin-top:-4px;font-size:clamp(11px,1.6vw,15px);white-space:nowrap}
+.points{color:#ffdb91;font-variant-numeric:tabular-nums}
+.seat-info small{color:#fff}
+.runs{position:absolute;top:100%;display:flex;align-items:center;gap:2px;margin-top:3px;flex-wrap:wrap;width:max-content;max-width:18vw;justify-content:center}
+.run{display:flex;background:#fff9ea;border-radius:3px;padding:2px;gap:1px}
+.run .public-card{display:inline;min-width:0;min-height:0;font-size:clamp(9px,1.2vw,13px);padding:0;border:none;background:none}
+#game .middle{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;padding:0;gap:6px;margin:0;position:relative;z-index:2}
+#game .piles{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,54px)}
+#game .pile{min-width:0;gap:5px;position:relative;font-size:12px;color:#fffbe6}
+#game .pile button{width:clamp(40px,min(9vw,15dvh),105px);height:auto;aspect-ratio:.7;opacity:1}
+#game .pile button.available{outline:1px solid #f6e6ae;outline-offset:2px;box-shadow:0 3px 9px #0006}
+#game .pile button.deckback{box-shadow:-2px 2px #45515b,-4px 4px #fcf4da,-6px 6px #122939}
+#game .turn-row{min-height:0;margin:0}
+#game .turn-label,#game .draw-clock{background:#052620a3;min-height:24px;padding:4px 11px;line-height:1.1;font-size:13px}
+#game .hand-panel{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 1.5%;width:100%;background:linear-gradient(transparent 20%,#0c1a24 85%);gap:0;flex:none}
+#game #hand{grid-column:1/-1;grid-row:1;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0;margin:0;min-height:0;background:none;overflow:visible;--cw:min(var(--card),8.5vw);--spacing:calc((100% - var(--cw))/max(1,var(--hand-count) - 1))}
+#game #hand .hand-card{margin:0 0 0 calc(min(var(--spacing),var(--cw)) - var(--cw));width:var(--cw)!important;flex:0 0 var(--cw);height:calc(var(--cw) / .7);min-height:0;border-radius:6%;z-index:auto;box-shadow:-1px 0 3px #0017}
+#game #hand .hand-card:first-child{margin-left:0}
+#game #hand .selected{transform:translateY(-10%)!important;outline:3px solid #faba40;z-index:auto}
+#game #hand .new-card{transform:translateY(-6%);box-shadow:0 0 0 2px #ffca52}
+#game .hand-header,#game .hand-actions{grid-row:2;display:flex;background:none;border:none;min-height:var(--bar);padding:3px 0;gap:6px;justify-content:flex-start;align-items:center;flex-direction:row;flex-wrap:nowrap}
+#game .hand-actions{grid-column:2;justify-content:flex-end}
+#game .hand-actions .group{display:contents}
+#game .hand-actions button,#mySets{border-radius:20px;font-size:clamp(12px,1.5vw,15px);min-height:36px;white-space:nowrap;padding:5px 12px;flex:none}
+#game #mySeat{width:calc(var(--bar) - 9px);height:calc(var(--bar) - 9px);border:0}
+#game .player-self{gap:6px;flex-wrap:nowrap}
+#game .counting #mySeat{background:conic-gradient(#54f5ae calc(var(--turn-progress)*1turn),#485963 0);padding:3px;box-shadow:0 0 10px #49e09c88}
+#game .counting #mySeat svg{border-radius:50%}
+#game .clock-urgent #mySeat{background:#ff665e}
+#mySets{background:#193840;color:#f6d492;border:1px solid #527373}
+#game .hand-metrics{display:flex;gap:4px;flex-wrap:nowrap}
+#game .metric{font-size:12px;padding:4px;white-space:nowrap}
+#game #hint:not([hidden]){position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#101e29;color:white;padding:6px 10px;border-radius:8px;z-index:6;width:max-content;max-width:90%;pointer-events:none}
+.board-menu{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.board-menu .btn{min-height:42px}
+#game.finished .seat-info{flex-wrap:wrap;max-width:122px}
+#game.finished .seat-info small{width:100%}
+#game #tableResult{max-width:min(94%,510px);padding:8px 12px;background:#092a2bed;border:1px solid #d1ae6c88;border-radius:16px;margin:4px auto}
+#game .table-result-head,#game .table-result-you,#game .table-result-actions{padding:2px;gap:7px;margin:0;min-height:0}
+@media(orientation:landscape) and (max-height:600px){
+ #game .middle{flex-direction:row;gap:0}
+ #game .turn-row{position:absolute;right:calc(50% + 13vw);top:50%;transform:translateY(-50%)}
+ #game.knows .turn-row{right:calc(50% + 18vw)}
+ #game .pile{font-size:11px}
+ #game .pile button{width:min(7vw,14dvh)}
+ #game .hand-actions button,#mySets{padding:4px 9px}
+ #game.finished{--card:12dvh}
+ #game.finished #tableResult{width:49%;padding:4px 7px}
+ #game.finished .table-result-head strong{font-size:15px}
+ #game.finished .table-result-head small,.earned-coins{display:none}
+ #game.finished .table-result-actions button{min-height:30px;padding:4px 9px}
+ #bots .runs{top:0;left:calc(50% + var(--face)/2 + 4px);flex-direction:column;align-items:flex-start;max-height:75px}
+ #bots .player:nth-last-child(-n+2) .runs{left:auto;right:calc(50% + var(--face)/2 + 4px);align-items:flex-end}
+}
+@media(max-width:740px){#game .metric{font-size:10px}#game .hand-header{gap:3px}#game .hand-actions button,#mySets{padding:4px 7px}#game .hand-metrics{gap:2px}#bots .seat-info{font-size:10px;padding:3px 5px}#game .player-self{gap:3px}}
+@media(max-width:630px){#game .hand-metrics{display:none}}
+@media(orientation:portrait){
+ #game{--face:clamp(36px,11vw,59px)}
+ #bots{width:100%;padding-top:46px}
+ #bots .seat-info{flex-direction:column;gap:2px}
+ #game .felt{inset:65px 1% 10%;border-radius:40% / 24%}
+ #game #hand{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 2px;padding:7px 0}
+ #game #hand .hand-card{width:100%!important;height:auto;aspect-ratio:.7;margin:0}
+ #game .hand-header,#game .hand-actions{grid-column:1/-1;justify-content:center}
+ #game .hand-actions{grid-row:3}
+ #game .hand-metrics{display:flex}
+ #game .hand-header{flex-wrap:wrap}
+ #game .middle{padding:70px 0 12px}
+ #game .pile button{width:16vw}
+ #game .runs{max-width:23vw}
+ #game #tableResult{max-width:98%}
+}
+#game .game-stage{align-items:stretch}
+#game .arena{width:100%}
+#game .turn-row{white-space:nowrap}
+#game #declareBtn:not(.green):disabled{display:none}
+#game .pile button.deckback{overflow:hidden}
+#game .seat-info{font-weight:500}
+#game .seat-info b{font-weight:700}
+#game .seat-info .points{font-size:.93em}
+#game .seat-info .minus{color:#ff9085}
+#game .seat-info .plus{color:#78f5b4}
+@media(orientation:landscape) and (max-height:600px){
+ #bots .runs{position:absolute;top:calc(100% + 2px);right:auto!important;left:50%!important;transform:translateX(-50%);flex-direction:row;max-height:none;width:18vw;align-items:center!important}
+ #game .turn-row{right:auto;left:19%;top:65%}
+ #game.knows .turn-row{right:auto;left:16%}
+}
+</style><style>
+#game #drawBtn.deckback:before{content:"♠";inset:12%;font-size:clamp(19px,4.5dvh,38px);line-height:1;display:grid;place-items:center}
+#game #drawBtn.deckback:after{content:none}
+#installApp{border-color:#ecc684a8;color:#ffe1ac;background:#092c29c9}
+.hero-actions{flex-wrap:wrap}
+.install-info p{font-size:15px;line-height:1.45;margin:12px 0}
+.install-info b,#cacheState{color:#f6ce88}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="Marriage Nepal"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Play Nepali Marriage with 21 cards and up to four computer opponents. Install for offline practice."></head>
 <body>
 <div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">♠</div><div><div class="brand-name">Marriage Nepal</div><div class="brand-sub">म्यारिज · नेपाली तास</div></div></div><div class="top-actions"><button class="coin-wallet-btn" id="lobbyCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><div class="pill wins-pill"><span class="gold">♛</span> <span id="winsTop">0 wins</span></div><button class="btn ghost small" id="statsBtn">My stats</button><button class="btn ghost small" id="settingsBtn" aria-label="Settings">⚙</button></div></header>
 <section class="lobby" id="lobby">
-<div class="hero"><div class="hero-copy"><div class="kicker">The Nepali card tradition</div><h1>Deal me <span>in.</span></h1><p>Twenty-one cards. Three decks, three Lamphe and one Master Card. Play a complete match against computer opponents.</p><div class="hero-actions"><button class="btn primary" id="playBtn">Start a match</button><button class="btn primary" id="resumeBtn" hidden="">Resume match</button><button class="btn ghost" id="rulesBtn">How to play</button></div></div>
+<div class="hero"><div class="hero-copy"><div class="kicker">The Nepali card tradition</div><h1>Deal me <span>in.</span></h1><p>Twenty-one cards. Three decks, three Lamphe and one Master Card. Play a complete match against computer opponents.</p><div class="hero-actions"><button class="btn primary" id="playBtn">Start a match</button><button class="btn primary" id="resumeBtn" hidden="">Resume match</button><button class="btn ghost" id="rulesBtn">How to play</button><button class="btn ghost" id="installApp">Install app</button></div></div>
 <div class="hero-art" aria-hidden="true"><div class="table-illustration"></div><div class="arc"></div><div class="hero-card red">7<span class="large-suit">♥</span></div><div class="hero-card">8<span class="large-suit">♠</span></div><div class="hero-card red">9<span class="large-suit">♦</span></div><div class="hero-card">10<span class="large-suit">♣</span></div><div class="chip c1">♠</div><div class="chip c2">♦</div><div class="chip c3">♣</div></div></div>
-<div class="section-head"><h2>Choose how to play</h2><span>Offline practice</span></div>
+<div class="section-head"><h2>Choose how to play</h2><span id="offlineFlag">Practice · V10.19</span></div>
 <div class="modes"><button class="mode" id="classicBtn"><div class="mode-icon">♣</div><h3>Practice rooms</h3><p>Six room levels, your choice of seats, and computer opponents.</p><div class="mode-link">Browse rooms</div></button><button class="mode" id="quickBtn"><div class="mode-icon">⚡</div><h3>Quick practice</h3><p>Faster computer turns, the same complete Marriage rules.</p><div class="mode-link">Start a game</div></button><button class="mode disabled" id="onlineBtn"><div class="mode-icon">♚</div><h3>Friends' room</h3><p>Play together online in a private room.</p><div class="mode-link">Coming later · online</div></button></div>
 <div class="section-head"><h2>Table collection</h2><span id="themeSelectionLabel">Emerald Chautari</span></div><div class="theme-grid" id="lobbyThemes"></div>
 <div class="lobby-foot"><span>Just for fun · No real-money wagering</span><div><button class="textbtn" id="ruleFoot">Practice rules</button><button class="textbtn" id="roundHistoryBtn">Round history</button><button class="textbtn" id="downloadBtn">Download HTML</button></div></div>
 </section>
 <section id="game" hidden="">
-<div class="game-heading"><div class="heading-left"><button class="btn ghost small" id="leaveBtn">Lobby</button><div><h2 id="tableTitle">Chautari</h2><p id="roundLabel" class="round-banner">Round 1 · 5 players</p></div></div><div class="game-controls"><button class="coin-wallet-btn" id="gameCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><button class="btn ghost small" id="tableThemeBtn">Table</button><button class="btn ghost small" id="gameRules">Rules</button><button class="btn ghost small" id="scoreBtn">Scores</button><button class="btn ghost small" id="newBtn">New match</button></div></div>
+<div class="game-heading"><div class="heading-left"><button class="btn ghost small" id="leaveBtn" aria-label="Return to lobby">‹</button><button id="boardLog" class="btn ghost small">Log</button><div><h2 id="tableTitle">Chautari</h2><p id="roundLabel" class="round-banner">Round 1 · 5 players</p></div></div><button class="btn ghost small" id="phoneMenu" aria-haspopup="dialog" aria-label="Table menu">☰</button><div class="game-controls" id="tableControls"><button class="coin-wallet-btn" id="gameCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><button class="btn ghost small" id="tableThemeBtn">Table</button><button class="btn ghost small" id="gameRules">Rules</button><button class="btn ghost small" id="scoreBtn">Scores</button><button class="btn ghost small" id="newBtn">New match</button></div></div>
 <div class="game-stage"><div class="felt" aria-hidden="true"><div class="table-insignia">♠<span>Marriage Nepal</span></div></div><div class="arena"><div class="player-row" id="bots"></div><div class="middle"><div class="turn-row"><div class="turn-label" id="turnLabel" role="status">Your turn — draw a card</div><div id="drawClock" class="draw-clock" role="timer" aria-label="Draw / discard time (each)" hidden=""><span class="clock-track" aria-hidden="true"><span class="clock-fill"></span></span><strong id="drawClockText">15s</strong></div></div><div class="piles" id="tablePiles"><div class="pile"><button id="drawBtn" class="deckback" aria-label="Draw from the stock"></button><span id="stockText">Stock</span><span class="draw-caption" id="stockChoice" hidden="">Draw stock</span></div><div class="pile"><button id="discardPile" aria-label="Draw the top discard"></button><span id="discardText">Discard</span><span class="draw-caption" id="discardChoice" hidden="">Take discard</span></div><div class="pile"><button id="maalPile" class="hidden-maal" aria-label="Maal is hidden" disabled="">?</button><span id="maalText">Maal · hidden</span></div></div><div class="v10-draw-actions" id="v10Draw" hidden><button class="btn green" id="v10Stock">Draw stock · तान्नुहोस्</button><button class="btn ghost" id="v10Take">Take discard · फालेको</button></div><div id="tableResult" class="table-result" hidden=""></div><p class="arena-message" id="arenaMessage">Make three pure groups to reveal the maal.</p></div></div>
 
-<div class="hand-panel"><div class="hand-header"><div class="player-self" id="selfPlayer"><div class="self-medallion" aria-hidden="true">♠</div><span class="self-name">You</span><button id="talkBtn" class="talk-trigger" type="button" aria-label="Open Table Talk" title="Table Talk · गफगाफ">☺</button></div><div class="hand-title">Your hand <span id="handCount">21 cards</span></div><div class="hand-metrics"><div class="metric" id="pureMetric">Pure <b id="seqCount">0</b>/3</div><div class="metric" id="dupleeMetric">Duplees <b id="pairCount">0</b></div><div class="metric" id="maalMetric" hidden="">Maal <b id="maalCount">0</b></div></div></div><div class="meld-panel" id="meldPanel" hidden=""><span class="meld-label">Shown / locked</span><div class="melds" id="melds"></div></div><div class="v10-tools"><span class="v10-badge">V10</span><button class="btn ghost small" id="v10Auto" aria-pressed="false">Auto arrange: Off</button><button class="btn ghost small" id="v10Sound" aria-pressed="false">Sound: Off</button><button class="btn ghost small" id="v10Help">Quick help · सहायता</button><div class="v10-drop" id="v10Drop" hidden>Drop card here to discard</div></div><div class="hand-grid" id="hand" aria-label="Your cards"></div><div class="hand-actions"><div class="group"><button class="btn ghost" id="sortSuit">By suit</button><button class="btn ghost" id="sortRank">By rank</button><button class="btn ghost" id="arrangeBtn">Arrange</button></div><div class="group"><button class="btn green" id="revealBtn">Show</button><button class="btn ghost" id="declareBtn">Declare</button><button class="btn primary" id="throwBtn" disabled="">Discard card</button></div></div><div class="status-line" id="routeStatus"></div><p class="hand-hint" id="hint" aria-live="polite">Tap the stock or discard pile to draw a card.</p></div>
+<div class="hand-panel"><div class="hand-header"><div class="player-self" id="selfPlayer"><button class="self-medallion" id="mySeat" aria-label="Your cards"></button><span class="self-name" id="myPoints">You</span><button id="mySets" hidden></button><button id="talkBtn" class="talk-trigger" type="button" aria-label="Open Table Talk" title="Table Talk · गफगाफ">☺</button></div><div class="hand-title">Your hand <span id="handCount">21 cards</span></div><div class="hand-metrics"><div class="metric" id="pureMetric">Pure <b id="seqCount">0</b>/3</div><div class="metric" id="dupleeMetric">Duplees <b id="pairCount">0</b></div><div class="metric" id="maalMetric" hidden="">Maal <b id="maalCount">0</b></div></div></div><div class="meld-panel" id="meldPanel" hidden=""><span class="meld-label">Shown / locked</span><div class="melds" id="melds"></div></div><div class="v10-tools"><span class="v10-badge">V10</span><button class="btn ghost small" id="v10Auto" aria-pressed="false">Auto arrange: Off</button><button class="btn ghost small" id="v10Sound" aria-pressed="false">Sound: Off</button><button class="btn ghost small" id="v10Help">Help · सहायता</button><div class="v10-drop" id="v10Drop" hidden>Drop here</div></div><div class="hand-grid" id="hand" aria-label="Your cards"></div><div class="hand-actions"><div class="group"><button class="btn ghost" id="sortSuit">By suit</button><button class="btn ghost" id="sortRank">By rank</button><button class="btn ghost" id="arrangeBtn">Arrange</button></div><div class="group"><button class="btn green" id="revealBtn">Show</button><button class="btn ghost" id="declareBtn">Declare</button><button class="btn primary" id="throwBtn" disabled="">Discard</button></div></div><div class="status-line" id="routeStatus"></div><p class="hand-hint" id="hint" aria-live="polite">Tap the stock or discard pile to draw a card.</p></div>
 <div class="log"><strong>Table log</strong><span id="logText" aria-live="polite">Cards have been dealt.</span><button class="textbtn" id="historyBtn" style="margin-left:auto;white-space:nowrap">View log</button></div>
 </div>
 </section>
@@ -1190,7 +1378,7 @@ function sortCards(hand,mode=sortMode){return hand.sort((a,b)=>{if(a.kind!=="nor
 function currentMaal(){return own().seen||state.result?state.tiplu:null}
 function knownKind(c){return M.kind(c,currentMaal(),state.rules)}
 function cardClass(c){let cls=c.kind==="normal"?c.s===1||c.s===3?"red":"":c.kind==="master"?"master":"special";if(currentMaal()){const k=knownKind(c);if(!["ordinary","joker"].includes(k))cls+=" positive-maal";else if(k==="joker")cls+=" ordinary-joker"}return cls}
-// V10.18: lower-weighted fan-deck composition with original vector court figures.
+// V10.19: lower-weighted fan-deck composition with original vector court figures.
 function faceMarkup(c,mark=""){
   const normal=c.kind==="normal",rank=normal?M.RANKS[c.r]:c.kind==="lamphe"?"L":"W",suit=normal?M.SUITS[c.s]:c.kind==="lamphe"?"✦":"★";
   const suitPaths={"♦":"M12 0 Q17 7 24 12 Q17 17 12 24 Q7 17 0 12 Q7 7 12 0Z","♥":"M12 24C9 20 0 13 0 7C0 0 8-2 12 5C16-2 24 0 24 7C24 13 15 20 12 24Z","♠":"M12 0C9 5 0 10 0 15C0 22 8 23 11 17Q10 21 7 24H17Q14 21 13 17C16 23 24 22 24 15C24 10 15 5 12 0Z","♣":"M12 0C5 0 4 7 8 11C0 7-3 19 4 21C7 22 10 20 11 17Q10 21 7 24H17Q14 21 13 17C14 20 17 22 20 21C27 19 24 7 16 11C20 7 19 0 12 0Z"};
@@ -1240,16 +1428,33 @@ function publicMoves(q){
 function inspectPlayer(id){
  if(!state)return;const q=state.players[id];if(!q)return;
  const x=state.result,r=x?.rows[id];
- if(!r){modal(names[id]+" · Submitted cards",'<p>'+q.groups.length+' exposed group'+(q.groups.length===1?"":"s")+' · '+q.hand.length+' cards remain</p><div class="group-preview">'+groupedHTML(q.groups)+'</div><p>Unsubmitted cards stay hidden.</p>');return}
+ if(!r){modal(names[id]+" · Submitted cards",'<p>'+q.groups.length+' exposed group'+(q.groups.length===1?"":"s")+' · '+q.hand.length+' cards remain</p>'+publicMoves(q)+'<div class="group-preview">'+groupedHTML(q.groups)+'</div><p>Unsubmitted cards stay hidden.</p>');return}
  const status=x.winner===id?"Round winner":r.seen?"Maal seen":state.rules.mode==="murder"?"Unseen · Murder scoring":"Maal unseen";
  const room=PR.get(state.roomId);
  const items=r.breakdown.items.map(item=>'<li><span>'+escapeHtml(item.label)+'</span><strong>'+item.points+'</strong></li>').join("")||'<li>No scoring cards</li>';
  const remaining=sortCards([...q.hand],"suit");
  modal(names[id]+" · Round breakdown",'<div class="breakdown-head"><span>'+status+'</span><strong class="'+scoreClass(r.score)+'">'+plus(r.score)+' pts</strong></div><div class="breakdown-grid"><div><span>Raw Maal</span><b>'+r.raw+'</b></div><div><span>Recognized Maal</span><b>'+r.recognized+'</b></div><div><span>Net Maal</span><b>'+plus(r.net)+'</b></div><div><span>Game adjustment</span><b>'+plus(r.game)+'</b></div></div><p class="score-equation">'+state.players.length+' × '+r.recognized+' − '+x.totalMaal+' = '+plus(r.net)+'; '+plus(r.net)+' + ('+r.game+') = <strong>'+plus(r.score)+' points</strong></p>'+(room?'<p>Practice room score: <strong>'+roomScore(r.score,state.roomId)+'</strong> (not coins)</p>':'')+'<h3>Scoring cards</h3><ul class="breakdown-items">'+items+'</ul>'+(r.raw!==r.recognized?'<p>Recognized Maal is adjusted by the selected '+modeName(state.rules.mode)+' rules.</p>':'')+'<h3>Submitted groups</h3><div class="group-preview">'+(q.groups.length?groupedHTML(q.groups):'<span>None</span>')+'</div><h3>Remaining cards</h3><div class="result-cards">'+(remaining.length?remaining.map(miniCard).join(""):'All cards grouped')+'</div>',[{text:"Full results",click:showResult},{text:"Close",primary:true,click:closeModal}],true);
 }
+function portrait(i){
+ const [bg,skin,hair,shirt]=[['#e4bb69','#c67f50','#28202a','#176459'],['#87b8cc','#bb7241','#251d24','#1e4260'],['#edb57b','#e4a773','#342131','#9d3242'],['#a1cfa8','#d18756','#2c2325','#524385'],['#dfa4a2','#eab180','#272029','#126866']][i];
+ const long=i===2||i===4;
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="${bg}" d="M0 0h64v64H0z"/><circle cx="42" cy="21" r="24" fill="#fff" opacity=".19"/>
+ <path fill="${hair}" d="${long?'M9 55Q14 39 12 25C11 0 52 -3 52 26L57 56Z':'M13 31Q7 7 28 7L46 3L44 9Q56 13 50 34Z'}"/>
+ <path fill="${shirt}" d="M3 66Q4 49 25 47H39Q61 49 61 66Z"/>
+ <path fill="${skin}" d="M26 40H38V50L32 57L26 50Z"/><ellipse fill="${skin}" cx="32" cy="29" rx="17" ry="19"/>
+ <path fill="${hair}" d="${long?'M14 33Q7 7 32 6Q55 6 50 34Q46 20 29 15Q23 23 14 24Z':'M14 31L12 17Q23 1 49 13L50 29L44 18Q33 24 19 19Z'}"/>
+ <path stroke="${hair}" fill="none" stroke-width="2" stroke-linecap="round" d="M21 27l6 -1M37 26l6 1M28 39Q32 42 36 39"/><g fill="#241919"><circle cx="24" cy="31" r="1.8"/><circle cx="40" cy="31" r="1.8"/></g>
+ ${long?'<circle cx="32" cy="24" r="1.7" fill="#ba2331"/><path stroke="#ffdb80" stroke-width="3" d="M15 35v6m34-6v6"/>':''}
+ ${i===1?'<path fill="#362729" d="M18 35Q32 53 46 35Q42 51 32 50Q22 50 18 35"/>':''}
+ ${i===3?'<g stroke="#372f36" stroke-width="1.7" fill="none"><circle cx="24" cy="31" r="6"/><circle cx="40" cy="31" r="6"/><path d="M30 31h4"/></g>':''}
+ ${i===0?'<path d="M13 20L15 6L34 1L49 8L51 20L32 15Z" fill="#a43137"/><path stroke="#f9c470" stroke-width="3" fill="none" d="M14 14L22 9L29 13L37 8L46 13"/>':''}
+ <path fill="#fff3d1" d="M25 47L32 57L23 54L21 49ZM39 47L32 57L41 54L43 49Z"/></svg>`
+}
 function opponentMarkup(q){
-  const active=state.active===q.id&&!state.result,row=state.result?.rows[q.id],won=state.result&&state.result.winner===q.id;
-  return '<div class="player '+(active?"active":"")+(won?" round-winner":"")+'" data-player="'+q.id+'" data-seen="'+q.seen+'"><div class="avatar">'+names[q.id][0]+'</div><div class="player-name">'+names[q.id]+(state.dealer===q.id?' <span title="Dealer">· D</span>':'')+'</div><div class="player-detail"><span class="mini-back"></span>'+q.hand.length+' cards · CPU</div><div class="seen-indicator">'+(won?"♛ Winner":q.seen?"◉ Seen":q.pendingSeen?"◌ Showing":"○ Unseen")+'</div>'+(row?'<button class="public-result" data-inspect="'+q.id+'" aria-label="Inspect '+names[q.id]+' results"><strong class="'+scoreClass(row.score)+'">'+plus(row.score)+' pts</strong><span>Maal '+row.recognized+'</span><small>Breakdown</small></button>':'<div class="player-score">'+plus(state.totals[q.id])+' pts</div>'+publicMoves(q))+shownGroups(q)+'</div>';
+ const i=q.id,row=state.result?.rows[i],won=state.result?.winner===i;
+ const visible=q.groups.filter(g=>g.initial||q.seen||row).slice(0,q.route==='duplee'?7:3);
+ const groups=visible.map(g=>'<span class="run">'+displayGroup(g).map(shortFace).join("")+'</span>').join("");
+ return '<div class="player '+(state.active===i&&!row?'active':'')+'" data-player="'+i+'"><button class="seat" data-inspect="'+i+'" aria-label="Inspect '+names[i]+'"><span class="avatar">'+portrait(i)+'</span><span class="seat-info"><b>'+(won?'♛ ':'')+names[i]+'</b><span class="points '+(row?scoreClass(row.score):'')+'">'+plus(row?row.score:state.totals[i])+' pts</span>'+(row?'<small>Maal '+row.recognized+'</small>':'')+'</span>'+(groups&&!row?'<span class="runs">'+groups+'</span>':'')+'</button></div>';
 }
 function renderTableResult(){
   const x=state?.result,el=$("tableResult");el.hidden=!x;$("tablePiles").hidden=!!x;$("arenaMessage").hidden=!!x;
@@ -1289,7 +1494,7 @@ function syncDrawClock(fromTick=false){
   if(fromTick&&view.expired){resetDrawClock();handleTurnTimeout();return}
   if(drawInterval===null)drawInterval=setInterval(()=>syncDrawClock(true),80);
 }
-/* V10.18: three missed action deadlines end the local practice match. */
+/* V10.19: three missed action deadlines end the local practice match. */
 function handleTurnTimeout(){
   if(!state||state.result||state.active!==0)return;
   const phase=state.phase;
@@ -1308,6 +1513,15 @@ function handleTurnTimeout(){
   if(!state.result)M.endRound(state,null,"inactivity");
   changed("Removed from the table after three missed action deadlines.");
 }
+$("phoneMenu").onclick=()=>{
+ const ids=["scoreBtn","tableThemeBtn","gameRules","gameCoins","sortSuit","sortRank","v10Auto","v10Sound","v10Help","newBtn"];
+ modal("Table · Round "+state.round+" of "+state.rules.rounds,'<div class="board-menu">'+ids.map(id=>'<button class="btn ghost" data-go="'+id+'">'+escapeHtml(id==="gameCoins"?"Coins · "+$("gameCoins").querySelector("b").textContent:$(id).textContent)+'</button>').join("")+'</div><p>'+escapeHtml($("routeStatus").textContent)+'</p>');
+ $("modalBody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeModal();$(b.dataset.go).click()})
+};
+$("boardLog").onclick=()=>$("historyBtn").click();
+$("mySeat").onclick=()=>inspectPlayer(0);
+$("mySeat").innerHTML=portrait(0);
+$("mySets").onclick=()=>inspectPlayer(0);
 function activateGame(){ document.body.classList.add("game-active");$("lobby").hidden=true;$("game").hidden=false;window.scrollTo(0,0) }
 function startMatch(fast,opts={}){
  clearTimeout(timer);resetTalk();serial++;quick=fast;const room=PR.get(opts.roomId);const rules={...settings,...(opts.rules||{}),...(room?{mode:room.mode,difficulty:room.difficulty}:{}),...(opts.players?{players:opts.players}:{}),...(opts.rounds?{rounds:opts.rounds}:{}),speed:fast?120:(opts.rules?.speed||settings.speed)};
@@ -1323,7 +1537,7 @@ function render(){
   $("bots").innerHTML=state.players.slice(1).map(opponentMarkup).join("");
   $("bots").querySelectorAll("[data-inspect]").forEach(b=>b.onclick=()=>inspectPlayer(Number(b.dataset.inspect)));paintTalk();
 
-  $("turnLabel").textContent=state.result?"Round complete":my?(draw?"Choose a card":"Your turn · choose a discard"):names[state.active]+"'s turn";
+  $("turnLabel").textContent=state.result?"Round complete":my?(draw?"Draw":"Choose a discard"):names[state.active]+"'s turn";
   $("stockText").textContent="Stock · "+state.stock.length;$("drawBtn").disabled=!draw;$("drawBtn").classList.toggle("available",draw);$("drawBtn").setAttribute("aria-label","Draw from stock");
   const top=state.discard.at(-1);if(top){renderCard(top,$("discardPile"));$("discardPile").setAttribute("aria-label","Draw discard "+M.name(top))}else{$("discardPile").className="empty";$("discardPile").textContent="—"}
   $("discardPile").disabled=!M.allowedDiscardDraw(state,0);$("discardPile").classList.toggle("available",!$("discardPile").disabled);$("stockChoice").hidden=!draw;$("discardChoice").hidden=!draw;$("discardChoice").textContent=$("discardPile").disabled?"Unavailable":top?"Take "+M.name(top):"Take discard";$("discardChoice").classList.toggle("unavailable",$("discardPile").disabled);$("tablePiles").classList.toggle("choosing",draw);
@@ -1332,6 +1546,11 @@ function render(){
   $("handCount").textContent=p.hand.length+" in hand"+(p.groups.length?" · "+p.groups.flatMap(g=>g.cards).length+" locked":"")+" · "+plus(state.totals[0])+" pts";
   $("seqCount").textContent=p.route==="sequence"?3:M.primaryCount(p,r);$("pairCount").textContent=p.route==="duplee"?7+M.pairs(p.hand,r).length:M.pairs(p.hand,r).length;$("pureMetric").hidden=p.route==="duplee";$("dupleeMetric").hidden=p.route==="sequence";
   $("maalMetric").hidden=!known;$("maalCount").textContent=known?M.playerScore(p,state.tiplu,r).points:0;
+  $("myPoints").textContent="You · "+plus(state.totals[0])+" pts";
+  $("mySets").hidden=!p.groups.length;$("mySets").textContent=p.groups.length+" shown";
+  $("game").classList.toggle("finished",!!state.result);
+  $("game").classList.toggle("throwing",discard);
+  $("game").classList.toggle("knows",known);
   $("meldPanel").hidden=!p.groups.length;$("melds").innerHTML=groupedHTML(p.groups);
   $("hand").innerHTML="";$("hand").dataset.count=p.hand.length;$("hand").style.setProperty("--hand-count",Math.max(1,p.hand.length));
   for(const c of p.hand){const b=document.createElement("button"),isNew=state.drawn===c.id&&state.active===0;renderCard(c,b,"hand-card"+(selected===c.id?" selected":"")+(arranged.has(c.id)?" arranged-group":"")+(arranged.get(c.id)==="start"?" group-start":"")+(isNew?" new-card":"")+(isNew&&state.source==="discard"?" no-return":""));
@@ -1344,6 +1563,8 @@ function render(){
   $("logText").textContent=state.history[0];
   $("hint").textContent=hint||(state.result?"View round results or start the next deal.":my?(draw?(canShow?"You can show now, or draw one card.":"Tap the stock or available discard pile."):(selected===null?"Tap one card to discard, or show / declare if ready.":M.canDiscard(state,0,selected)?"Selected: "+M.name(p.hand.find(c=>c.id===selected))+". Discard or declare.":"You cannot return the same card taken from the discard pile.")):"Computer players are taking turns.");
   renderTableResult();persist();syncDrawClock();v10Render(draw,discard);
+  $("turnLabel").hidden=!$("drawClock").hidden;
+  $("hint").hidden=!hint||!my||!(/cannot|not |no legal|unavailable|missed deadlines/i.test(hint));
 }
 function changed(message=""){selected=null;arranged.clear();hint=message;if(v10Auto&&!state.result)doArrange();else render();if(state.result)completeRound();else schedule()}
 let openingTimer=null;
@@ -1388,13 +1609,13 @@ function maalGuide(){if(!state||!currentMaal())return;const t=state.tiplu,r=stat
   modal("Maal guide · "+M.name(t),'<p>Gold outlines mark point cards. Blue outlines mark ordinary jokers. Both may substitute in secondary sequences or trials.</p><div class="table-wrap"><table class="results-table"><thead><tr><th>Card type</th><th>Card</th><th>Points (1 / 2 / 3)</th></tr></thead><tbody>'+types.map(x=>'<tr>'+x.map(y=>'<td>'+escapeHtml(y)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div><p>Current hand: '+M.playerScore(own(),state.tiplu,r).points+' raw Maal, including locked groups.</p>')}
 function modal(title,html,actions=[{text:"Close",primary:true,click:closeModal}],wide=false){clearTimeout(openingTimer);openingTimer=null;if($("overlay").hidden)modalFocus=document.activeElement;$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("overlay").querySelector(".modal").classList.toggle("wide",wide);$("modalActions").innerHTML="";for(const a of actions){let b=document.createElement("button");b.className="btn "+(a.primary?"primary":"ghost");b.textContent=a.text;b.onclick=a.click;$("modalActions").appendChild(b)}$("overlay").hidden=false;clearTimeout(timer);syncDrawClock();$("modalActions").querySelector("button")?.focus()}
 function closeModal(){clearTimeout(openingTimer);openingTimer=null;cancelJoining();$("overlay").hidden=true;syncDrawClock();schedule();modalFocus?.focus?.({preventScroll:true})}
-function rules(){modal("Marriage rules · म्यारिज",'<p><strong>160 cards:</strong> three standard decks, three Lamphe (5 points each, 15 for two, 25 for three) and one Master Card (10 points). Each player starts with 21 cards.</p><h3>Primary round</h3><ol><li>Draw from stock or the top discard, then throw one card. You may not throw back the exact discard you picked. By default you have five seconds to choose a draw; if you run out of time, the stock is drawn automatically. The discard decision is untimed. You can adjust or disable the draw timer in Settings.</li><li>Up to three dealt Tannelas are shown and locked automatically before each player’s first draw. Show three genuine sequences or Tannelas, or seven identical pairs. The first show selects the shared, hidden Tiplu.</li><li>The Master may fill a gap in a primary sequence if enabled. Lamphe cards are not primary substitutes. No wild may manufacture a Tannela or Duplee.</li><li>Shown cards are locked. See Maal immediately or after your discard, depending on your table settings.</li></ol><h3>Secondary round</h3><p>Tiplu, same-rank cards, adjacent cards in Tiplu’s suit, Lamphe and Master are wild. Build four more three-card groups on the sequence route; or one more true pair on the Duplee route. Discard a final card and declare. Aces can be low or high but cannot wrap in a sequence.</p><h3>Scoring</h3><p>Each player receives number of players × recognized Maal − total recognized Maal, plus game points. Opponents pay the winner 3 when seen, 10 when unseen, plus 5 for a Duplee win. Murder zeros unseen Maal; Kidnap transfers it to the winner; Classic counts everyone.</p><p>Our default opening Tannela scores: ordinary 5, ordinary joker 10, Jhiplu/Poplu 20, Alter 35 and Lamphe 45; +5 for each additional opening Tannela. A marriage scores 10 (two score 30). Every physical card is scored once; the highest valid non-overlapping Maal total is selected. Master always scores 10 when recognized.</p><p>House rules vary; configure your table from Settings. Rule references: <a href="https://www.pagat.com/rummy/marriage.html" target="_blank" rel="noopener">Pagat</a>, <a href="https://nepali.games/marriage/how-to-play" target="_blank" rel="noopener">Nepali Games</a> and <a href="https://bhoos.games/blog/learn-to-play-the-best-marriage-card-game/" target="_blank" rel="noopener">Bhoos</a>.</p>')}
+function rules(){modal("Marriage rules · म्यारिज",'<p><strong>160 cards:</strong> three standard decks, three Lamphe (5 points each, 15 for two, 25 for three) and one Master Card (10 points). Each player starts with 21 cards.</p><h3>Primary round</h3><ol><li>Draw from stock or the top discard, then throw one card. You may not throw back the exact discard you picked. Draw and discard each have 15 seconds by default. A missed deadline triggers an automatic action. Three misses end your match. Adjust the timer in Settings.</li><li>Up to three dealt Tannelas are shown and locked automatically before each player’s first draw. Show three genuine sequences or Tannelas, or seven identical pairs. The first show selects the shared, hidden Tiplu.</li><li>The Master may fill a gap in a primary sequence if enabled. Lamphe cards are not primary substitutes. No wild may manufacture a Tannela or Duplee.</li><li>Shown cards are locked. See Maal immediately or after your discard, depending on your table settings.</li></ol><h3>Secondary round</h3><p>Tiplu, same-rank cards, adjacent cards in Tiplu’s suit, Lamphe and Master are wild. Build four more three-card groups on the sequence route; or one more true pair on the Duplee route. Discard a final card and declare. Aces can be low or high but cannot wrap in a sequence.</p><h3>Scoring</h3><p>Each player receives number of players × recognized Maal − total recognized Maal, plus game points. Opponents pay the winner 3 when seen, 10 when unseen, plus 5 for a Duplee win. Murder zeros unseen Maal; Kidnap transfers it to the winner; Classic counts everyone.</p><p>Our default opening Tannela scores: ordinary 5, ordinary joker 10, Jhiplu/Poplu 20, Alter 35 and Lamphe 45; +5 for each additional opening Tannela. A marriage scores 10 (two score 30). Every physical card is scored once; the highest valid non-overlapping Maal total is selected. Master always scores 10 when recognized.</p><p>House rules vary; configure your table from Settings. Rule references: <a href="https://www.pagat.com/rummy/marriage.html" target="_blank" rel="noopener">Pagat</a>, <a href="https://nepali.games/marriage/how-to-play" target="_blank" rel="noopener">Nepali Games</a> and <a href="https://bhoos.games/blog/learn-to-play-the-best-marriage-card-game/" target="_blank" rel="noopener">Bhoos</a>.</p>')}
 function settingsForm(){const fields=[["players","Players",[2,3,4,5]],["rounds","Rounds per match",[1,3,5,10]],["mode","Maal settlement",[["murder","Murder"],["kidnap","Kidnap"],["classic","Classic"]]],["difficulty","Computer difficulty",[["easy","Easy"],["normal","Normal"],["hard","Hard"]]],["speed","Turn speed",[[900,"Relaxed"],[500,"Normal"],[160,"Fast"]]],["drawSeconds","Draw / discard time (each)",[[8,"8 seconds"],[10,"10 seconds"],[15,"15 seconds"],[0,"No limit"]]],["revealTiming","Reveal after showing",[["after","After discard"],["immediate","Immediately"]]],["alter","Alter scores",[["true","On"],["false","Off"]]],["masterPrimary","Master in primary sequence",[["true","Allowed"],["false","Not allowed"]]],["lamphePairs","Two Lamphe form a Duplee",[["true","Allowed"],["false","Not allowed"]]],["seenWildDiscard","Seen player takes wild discard",[["false","Not allowed"],["true","Allowed"]]],["doubleTiplu","Two Tiplu points",[7,8]],["lampheTannela","Opening Lamphe Tannela",[35,45]],["initialTannelaRequiresSeen","Opening Tannela needs seen",[["true","Yes"],["false","No"]]],["unseenSpecial","Unseen retain special Maal",[["false","No"],["true","Yes"]]],["stockRule","When stock is empty",[["reshuffle","Reshuffle"],["end","End round"]]]];
   modal("Table settings",'<p>Game rules apply to the next new match. The draw timer applies to resumed matches too. The deck always has 160 cards, including the 10-point Master.</p><div class="settings-grid">'+fields.map(([key,label,options])=>'<div class="setting-row"><label for="setting-'+key+'">'+label+'</label><select id="setting-'+key+'">'+options.map(v=>{let [value,txt]=Array.isArray(v)?v:[v,v];return '<option value="'+value+'">'+txt+'</option>'}).join("")+'</select></div>').join("")+'</div>',[{text:"Defaults",click:()=>{for(const [k] of fields)$("setting-"+k).value=String(M.DEFAULTS[k])}},{text:"Cancel",click:closeModal},{text:"Save settings",primary:true,click:()=>{for(const [k] of fields){let v=$("setting-"+k).value;settings[k]=typeof M.DEFAULTS[k]==="boolean"?v==="true":typeof M.DEFAULTS[k]==="number"?Number(v):v}write(STORAGE+"-settings",settings);closeModal()}}],true);
   for(const [k] of fields)$("setting-"+k).value=String(settings[k]);
 }
 function askNew(fast){const proceed=()=>fast?startMatch(true):openRooms();if(!saved||saved.state?.result&&saved.state.round>=saved.state.rules.rounds){proceed();return}modal("Start a new match?","<p>Your saved match will be replaced when the new deal begins. Your statistics will remain.</p>",[{text:"Cancel",click:closeModal},{text:"Continue",primary:true,click:()=>{closeModal();proceed()}}])}
-function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.18.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){const a=document.createElement("a");a.href="./Marriage-Nepal-10.19-Offline.html";a.download="Marriage-Nepal-10.19-Offline.html";document.body.append(a);a.click();a.remove()}
 $("talkBtn").onclick=()=>openTalk();$("roundHistoryBtn").onclick=openRoundHistory;$("playBtn").onclick=$("classicBtn").onclick=()=>askNew(false);$("quickBtn").onclick=()=>askNew(true);$("resumeBtn").onclick=resume;
 $("onlineBtn").onclick=()=>modal("Friends' room","<p>Online multiplayer and private rooms are planned for a later release. In the current version you can select a practice room, join computer opponents and play a complete match offline.</p>");
 $("ruleFoot").onclick=$("rulesBtn").onclick=$("gameRules").onclick=rules;$("settingsBtn").onclick=settingsForm;
@@ -1427,8 +1648,8 @@ function v10Render(canDraw,canThrow){$("v10Draw").hidden=!canDraw;$("v10Take").d
 const handArea=$("hand");
 function clearHandGesture(){document.querySelectorAll(".v10-drag,.reorder-target,.v10-drop.over").forEach(b=>b.classList.remove("v10-drag","reorder-target","over"));handGesture=null;}
 handArea.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-card-id]");if(!b||!state||state.result||e.button!==0||handGesture)return;handGesture={id:Number(b.dataset.cardId),pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,round:state};});
-document.addEventListener("pointermove",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<7)return;g.moved=true;e.preventDefault();document.querySelectorAll(".v10-drag,.reorder-target,.v10-drop.over").forEach(b=>b.classList.remove("v10-drag","reorder-target","over"));handArea.querySelector('[data-card-id="'+g.id+'"]')?.classList.add("v10-drag");const t=document.elementFromPoint(e.clientX,e.clientY);t?.closest("#hand [data-card-id]")?.classList.add("reorder-target");if(t?.closest("#v10Drop"))$("v10Drop").classList.add("over");},{passive:false});
-document.addEventListener("pointerup",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t?.closest("#hand [data-card-id]");clearHandGesture();if(!g.moved)return;suppressCardClick=Date.now()+350;if(state!==g.round||state.result)return;if(b){const r=b.getBoundingClientRect();moveHandCard(g.id,Number(b.dataset.cardId),e.clientX>r.left+r.width/2)}else if(t?.closest("#v10Drop")&&M.canDiscard(state,0,g.id)){selected=g.id;doDiscard()}});
+document.addEventListener("pointermove",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<7)return;g.moved=true;e.preventDefault();document.querySelectorAll(".v10-drag,.reorder-target,.v10-drop.over").forEach(b=>b.classList.remove("v10-drag","reorder-target","over"));handArea.querySelector('[data-card-id="'+g.id+'"]')?.classList.add("v10-drag");const t=document.elementFromPoint(e.clientX,e.clientY);t?.closest("#hand [data-card-id]")?.classList.add("reorder-target");if(t?.closest("#v10Drop,#discardPile,#throwBtn"))$("v10Drop").classList.add("over");},{passive:false});
+document.addEventListener("pointerup",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t?.closest("#hand [data-card-id]");clearHandGesture();if(!g.moved)return;suppressCardClick=Date.now()+350;if(state!==g.round||state.result)return;if(b){const r=b.getBoundingClientRect();moveHandCard(g.id,Number(b.dataset.cardId),e.clientX>r.left+r.width/2)}else if(t?.closest("#v10Drop,#discardPile,#throwBtn")&&M.canDiscard(state,0,g.id)){selected=g.id;doDiscard()}});
 document.addEventListener("pointercancel",clearHandGesture);window.addEventListener("blur",clearHandGesture);handArea.addEventListener("click",e=>{if(Date.now()<suppressCardClick){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 $("v10Auto").onclick=()=>{v10Auto=!v10Auto;$("v10Auto").setAttribute("aria-pressed",String(v10Auto));$("v10Auto").textContent="Auto arrange: "+(v10Auto?"On":"Off");if(v10Auto&&state&&!state.result)doArrange()};
@@ -1440,4 +1661,27 @@ $("v10Help").onclick=()=>modal("Quick help · सहायता",'<p>Draw one c
 /* A downloaded copy always opens at the lobby; the local saved match is optional. */
 $("game").hidden=true;$("lobby").hidden=false;$("overlay").hidden=true;decorateHero();refreshThemes();$("tableThemeBtn").onclick=openThemes;$("lobbyCoins").onclick=$("gameCoins").onclick=coinShop;applyTheme(theme);saveWallet(wallet);updateStats();window.addEventListener("storage",e=>{if(e.key===COIN_KEY){refreshWallet();updateCoins();refreshThemes()}});
 
-</script></body></html>
+
+(()=>{
+let promptEvent=null,ready=false;
+const button=document.getElementById("installApp");
+const installed=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function label(){button.textContent=installed()?(ready?"Offline ready":"App info"):"Install app"}
+label();
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();promptEvent=event;label()});
+window.addEventListener("appinstalled",()=>{promptEvent=null;button.textContent="Installed"});
+const showHelp=()=>{
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const apple="<p><b>iPhone or iPad</b><br>Open this page in Safari. Tap Share, choose Add to Home Screen, then tap Add. If you see Open as Web App, leave it on.</p>";
+const android="<p><b>Android</b><br>Open this page in Chrome. Tap ⋮ and choose Add to Home screen or Install app.</p>";
+modal("Marriage Nepal",'<div class="install-info">'+(installed()?"<p>You’re using the installed app.</p>":((ios?apple+android:android+apple)+"<p><b>Computer</b><br>Look for Install in the browser menu or address bar.</p>"))+'<p id="cacheState">'+(ready?"Ready for offline play.":"Keep the game online until it shows Offline ready. You can also save the HTML copy for offline play in a compatible browser.")+'</p><p>Progress stays in this browser on this device.</p></div>',[{text:"Download HTML",click:download},{text:"Done",primary:true,click:closeModal}])
+};
+button.onclick=async()=>{if(!promptEvent)return showHelp();const event=promptEvent;promptEvent=null;try{await event.prompt();await event.userChoice}catch{showHelp()}};
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>{
+ ready=true;label();const msg=document.getElementById("cacheState");if(msg)msg.textContent="Ready for offline play.";
+ document.getElementById("offlineFlag").textContent="Offline ready"
+}).catch(()=>{document.getElementById("offlineFlag").textContent="Browser play"})
+}
+})();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c9ec29393377a8',t:'MTc5NzcyMDE2Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c9ec29393377a8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
