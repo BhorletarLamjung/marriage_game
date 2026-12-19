@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.5 · म्यारिज</title>
+<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.10 · म्यारिज</title>
 <style>
 :root{color-scheme:dark;--bg:#081f20;--surface:#12332f;--line:#35625a;--gold:#f3c77c;--text:#f4f2e5;--muted:#9bb9ac;--green:#74d79e;--red:#b82c3e;--felt:#17694e;--shadow:0 16px 40px #00191580}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23564a 0,#0b2827 45%,#071c1e 100%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}button,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid transparent;transition:transform .15s,background .15s,border .15s}button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}button:focus-visible,select:focus-visible{outline:3px solid #f8d694;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}button:active:not(:disabled){transform:translateY(1px)}button[hidden],section[hidden],div[hidden]{display:none!important}
@@ -372,7 +372,7 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 
 #hand .hand-card{touch-action:none;cursor:grab}#hand .hand-card.v10-drag{opacity:.45;cursor:grabbing}#hand .reorder-target{outline:3px solid #74d79e!important;outline-offset:2px}
 
-/* V10.5 — premium ivory faces and emerald ornamental backs */
+/* V10.10 — premium ivory faces and emerald ornamental backs */
 .traditional-card,.hero-card.traditional-card,.pile button.traditional-card{background:linear-gradient(145deg,#fffefb 0%,#fffdf5 68%,#f2eadb 100%)!important;border:1px solid #c9bda5!important;color:#16191d;box-shadow:0 2px 3px #00170e80,inset 0 0 0 1px #fff9}
 .traditional-card.red,.hero-card.traditional-card.red{color:#b41029}
 .traditional-card .card-face:before{content:"";position:absolute;inset:2%;border:1px solid #c5b99c45;border-radius:inherit;pointer-events:none}
@@ -395,8 +395,221 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 .deckback:before{content:"✥";inset:7%;border:2px double #e7c77d;border-radius:5px;color:#f5d58b;background:radial-gradient(ellipse,#286e50,#103b31 75%);text-shadow:0 1px 2px #000;font-family:Georgia,serif}
 .deckback:after{content:"";position:absolute;inset:14%;border:1px solid #e7c77d80;border-radius:40%;pointer-events:none}
 
+
+/* Roboto Condensed Bold rank subset. Copyright 2015 Google Inc. Apache 2.0. Subset modified for card ranks.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+*/
+@font-face{font-family:"Marriage Rank V107";src:url(data:font/woff2;base64,d09GMgABAAAAAAgQAA0AAAAADswAAAe9AAIjVAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgRQcgVYGYABMCpFYjgoBNgIkA2YLSAAEIAWDGgcgG88LUVSQ0il+HORmrOtO21ZpVCoxdSf3Lv3mA/y53v/batlD5qWBQVwcq7PYSUEn7gwCbEyvQMIDCQWsW11VDUMWZn6sCOObKTc7xcJMmN9aruSuJ4Gu0HhwIpQvtQa6252X+scjq9Xvp/ZvWCYucSmgq3ERpkKxkO+/F7p3ZXAh9VUJFSvNjll14ovC1baqwlSJCuVqZm0nhhcyIeS2dUw+H0qAABgC40kEA8YI7WJ9geJQ+6KkLNjPD1E1bvzLquoG/0a5pnkIKgA/kAnr1apm0EEyASYZ6OyJZ4LFoGz6/2uZ1v+vKR5Jh9EUBgwZIShIVZIKN0iBwsobqsgWk+5rLjTLm2D5nwjTYL/V0qQCK2A9SRQ8Dp2vFDoi6KUJ5ghl4VZt2KGJXt7jYuizZMGcFWs2bNmxB2cMsH9uR2ZMmHLizAUDEwuJQNAHUONM8jhoQLumhQBEgSUo76jJM2ZCCReKh6liMARKT1f8XQO0g/QBA9QebXc/A8UTKGx5aZL5qCJZv8zLSFG4EqWHAAgUbAnf8f92uBLOhhMIhtkUop97AbkPUI4ARAI4r5Lc15NjPwWpqE0MmY0tDOYC46KunacB1cnKSNdaX58+lE4xMTI3tmHr2qSlBWpy1KhRWs9SerHNesj17Ybzfva9O6fTLinYocGk8/runv1IfoxPBmW82m4R6AaZ4iM6YdKj/TvkM07au4UPWlPLQ3KPsRBKQY/N2bNCwkCBhHLGYf2ue1QC6TsZvdSDD3QLa38tt0xO9YU4f2GhoSA5u/N+Mm9kR9vgW6yIG6Mj04XT7t6hKsDs9C0Yh5XojAPRKT7CZk+FkLe46Wb0qcvlR891rf4gtsKP7Er/qHDI6xL/6hIsuZVbDaQ/MupdFa5/fvRU3fMChd7yLLgSdYc3zQljoIh7/904vS4g/del1JC94t1LLpZvHcTq4ckZYGf0LaFY8ezJT3hT9+Yo6nS3X0MX3J4smBj43L0odK5/+hMBoXSvOGBhrO919wogumA/X3Qqun5/VHev6xkMrkOX7DuPgcm+Btd0J/h0+2d1MivZcTbT0zKOo6unZ99r0blUgXDA5f1PDbpTINa6Hz3yhkXE60m07GOHtU5ktL316cRFnPjEeTicdzZxKZcjXYij8P3bC9qbQ55l3RuzbkQ/arWFl6Z8ydTELeaU8ZvjkhKm1jme19pfu3Rr4MzcuTqjFh3VR8HBsykpksaCNL5MFJaWk+iw/13P1lNv71wrLduSF1jtXb277Trx4OQq2tUeh7R0Wbw0qzG/eyMQ9+/85ITT1GHaYdEO0U90Xg+8akTRxcNIyZPTn3rsw5PDCg+cJV6cvePWs4b2gLhsa3RybBpnuVKVMS0/9g5iqg87nrucu/SGRyjLBMf9CJ8PxusOnrLcVFgzaed2Nn/NkvRFPEH6fKUmc64wXMI3RfRo91rHA8Y+jh0XJFoMOpx9U9txYP/7jptDZPvygrbUdrXfv719Z//t9q7Nsryg2n3B1lnhNZHyYzkRMkWYzIZdLmkeKW4uLxM3jRU0YVDdSBa/L9b8i/kGbNpquiavsHHXQZs7HU8Czhx7Fkfq+Avk4pVJPjxuwOglGYui+MKtsM627DZy3LA7KtlrzsGFM5zNJuvCbbDb/X3fx1/7DtF3eunZIsqPHEH0wj4TrJ691gO0mceQomXGA7WrR9mPC4R4Vnh4i8HXJOprdnz0o2gm57WWxVk86nCNTmFyxftbrfuUCs1uXNHeaD3U//X7cQnuFc4G62kfsMotyyaT48bm+rQrp68ZYvwzL29UZbYgCyYvr6akJOU5fPDmxbTLl6uqhy1Ry9s0QaPcZ8s3DBlaukM++SJjjUdKblEOnBM7Lc67zvdcJRqM8tfgtXB82xXT1wqHkJjFAc31C5ZrWhYuX7+x/Z1XvVy0av153YViLjnlzHwRn5iMn8mZdPu4svrPV/PAWd2+2tpgIvNt+w1Os+zycHzIWu7pt3DPWlPjCQVBT/7Vjd02uXbjiKZ2ocTXluerzIyC4mzhsta2tYuwMeLjl8vLXbYUtcWZ1g7OrGmYUyEbmsb05fhXpIQvhXvMSm245pZRc9ZGlH6o56vUqoXk4tFN0aWRCvl0ZaNiqlKuLIkQrR1d0rAQaVL9YSbf0oTctKyJKH399ezgzvX5VSGGBT7Rta3jxrUs3KJuXLloRwqrIcWDk6ERMdgSkClYAnnJnNZOG6et085pb3N4BACTTwBIis4gK2iHEQ+ka2k7IGyppIE0raSdRKyKMqSKOu8IEqPT358AkJWsuqkPNpeaxHyl29EBAOfffzUGgM7k9ck/F387jf7R1SDoIQEAAbob/wQwHiOePzZSnm1Gm8bYkMUNUUqwEmLw6+MVVEGAymwK4pdgHXsL/3gTWuIdKIzuQpwIkxBXUxL/ejwhqVgpEiVJZQkA2wVYQ3eWSesgQStZgIKI66EkLBQQGEoKSHQjCyh4JhZQebtUQOPuU7Y6PCO24JNTGEKlTi0ZDYZggYL2QQYxuan6GlWXlGpWyZ+4MhobM1xZLVE1S1dTaR2oCk9nkKsg0DAjITWrVE1ZjRGvoUY2K9nKBrk2Msb6QQWvVoQj55QpNK4D5SXDf7MhIkVjBJ1vcPu1UpiK/terAgAA) format("woff2");font-weight:700;font-style:normal;font-display:swap;}
+/* V10.10: uniform rank typography */
+.traditional-card .minimalist-face .card-index{width:36cqw;min-width:36cqw;align-items:center}
+.traditional-card .minimalist-face .card-index b,.traditional-card .minimalist-face.ten-index .card-index b{font-family:"Marriage Rank V107","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:34cqw;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;}
+.traditional-card .minimalist-face .card-index i{display:flex;align-items:center;justify-content:center;width:24cqw;height:24cqw;line-height:1;font-style:normal}
+.traditional-card .minimalist-face .card-index i svg{display:block;width:100%;height:100%;fill:currentColor}
+.traditional-card .central-suit{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-family:Arial,Helvetica,sans-serif;font-size:64cqw;line-height:1;font-weight:700;color:inherit;pointer-events:none}
 </style>
-<meta name="application-version" content="10.4"></head>
+<meta name="application-version" content="10.10"></head>
 <body>
 <div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">♠</div><div><div class="brand-name">Marriage Nepal</div><div class="brand-sub">म्यारिज · नेपाली तास</div></div></div><div class="top-actions"><button class="coin-wallet-btn" id="lobbyCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><div class="pill wins-pill"><span class="gold">♛</span> <span id="winsTop">0 wins</span></div><button class="btn ghost small" id="statsBtn">My stats</button><button class="btn ghost small" id="settingsBtn" aria-label="Settings">⚙</button></div></header>
@@ -922,32 +1135,20 @@ function sortCards(hand,mode=sortMode){return hand.sort((a,b)=>{if(a.kind!=="nor
 function currentMaal(){return own().seen||state.result?state.tiplu:null}
 function knownKind(c){return M.kind(c,currentMaal(),state.rules)}
 function cardClass(c){let cls=c.kind==="normal"?c.s===1||c.s===3?"red":"":c.kind==="master"?"master":"special";if(currentMaal()){const k=knownKind(c);if(!["ordinary","joker"].includes(k))cls+=" positive-maal";else if(k==="joker")cls+=" ordinary-joker"}return cls}
-// Conventional French-suited face layout. Normal cards use the same face on every table.
-const PIP_ROWS={
-  2:[[50,12],[50,88]],
-  3:[[50,12],[50,50],[50,88]],
-  4:[[15,12],[85,12],[15,88],[85,88]],
-  5:[[15,12],[85,12],[50,50],[15,88],[85,88]],
-  6:[[15,12],[85,12],[15,50],[85,50],[15,88],[85,88]],
-  7:[[15,12],[85,12],[50,31],[15,50],[85,50],[15,88],[85,88]],
-  8:[[15,12],[85,12],[50,31],[15,50],[85,50],[50,69],[15,88],[85,88]],
-  9:[[15,12],[85,12],[15,37],[85,37],[50,50],[15,63],[85,63],[15,88],[85,88]],
-  10:[[15,12],[85,12],[50,25],[15,37],[85,37],[15,63],[85,63],[50,75],[15,88],[85,88]]
-};
+// V10.10: exactly two suit symbols on every standard card.
 function faceMarkup(c,mark=""){
   const normal=c.kind==="normal",rank=normal?M.RANKS[c.r]:c.kind==="lamphe"?"L":"W",suit=normal?M.SUITS[c.s]:c.kind==="lamphe"?"✦":"★";
-  const corners='<span class="card-index card-index-top"><b>'+rank+'</b><i>'+suit+'</i></span><span class="card-index card-index-bottom" aria-hidden="true"><b>'+rank+'</b><i>'+suit+'</i></span>';
+  const suitPaths={"♦":"M12 0 L24 12 L12 24 L0 12 Z","♥":"M12 24 C9 20 0 13 0 7 C0 -1 9 -2 12 5 C15 -2 24 -1 24 7 C24 13 15 20 12 24 Z","♠":"M12 0 C9 4 0 10 0 15 C0 22 8 23 11 17 L8 24 H16 L13 17 C16 23 24 22 24 15 C24 10 15 4 12 0 Z","♣":"M12 0 A6 6 0 0 1 17 10 A6 6 0 1 1 14 19 L17 24 H7 L10 19 A6 6 0 1 1 7 10 A6 6 0 0 1 12 0 Z"};
+  const cornerSuit=normal?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+suitPaths[suit]+'"/></svg>':suit;
+  const top='<span class="card-index card-index-top"><b>'+rank+'</b><i>'+cornerSuit+'</i></span>';
+  const corners=top+(normal?'':'<span class="card-index card-index-bottom" aria-hidden="true"><b>'+rank+'</b><i>'+suit+'</i></span>');
   let artwork="";
-  if(normal&&c.r>=11){
-    artwork='<span class="court-portrait court-'+rank.toLowerCase()+'" aria-hidden="true"></span>';
-  }else if(normal&&c.r===1){
-    artwork='<span class="ace-symbol" aria-hidden="true">'+suit+'</span>';
-  }else if(normal){
-    artwork='<span class="pip-field" aria-hidden="true">'+PIP_ROWS[c.r].map(([x,y])=>'<span class="pip'+(y>50?' inverted':'')+'" style="--x:'+x+'%;--y:'+y+'%">'+suit+'</span>').join("")+'</span>';
+  if(normal){
+    artwork='<span class="central-suit" aria-hidden="true">'+suit+'</span>';
   }else{
     artwork='<span class="special-emblem" aria-hidden="true"><span class="emblem-star">'+suit+'</span><span class="emblem-title">'+(c.kind==="lamphe"?"LAMPHE":"WILD")+'</span><span class="emblem-points">'+(c.kind==="lamphe"?5:10)+'</span></span>';
   }
-  return '<span class="card-face'+(normal&&c.r===10?' ten-index':'')+'" aria-hidden="true">'+corners+artwork+(mark?'<span class="card-maal-label">'+mark+'</span>':'')+'</span>';
+  return '<span class="card-face'+(normal?' minimalist-face':'')+(normal&&c.r===10?' ten-index':'')+'" aria-hidden="true">'+corners+artwork+(mark?'<span class="card-maal-label">'+mark+'</span>':'')+'</span>';
 }
 function renderCard(c,el,extra=""){const kind=knownKind(c);const mark=currentMaal()&&c.kind==="normal"&&["tiplu","jhiplu","poplu","alter"].includes(kind)?kind.toUpperCase():"";
   el.className="playing traditional-card "+cardClass(c)+" "+extra;
@@ -1028,7 +1229,7 @@ function syncDrawClock(fromTick=false){
   if(fromTick&&view.expired){resetDrawClock();handleTurnTimeout();return}
   if(drawInterval===null)drawInterval=setInterval(()=>syncDrawClock(true),80);
 }
-/* V10.5: three missed action deadlines end the local practice match. */
+/* V10.10: three missed action deadlines end the local practice match. */
 function handleTurnTimeout(){
   if(!state||state.result||state.active!==0)return;
   const phase=state.phase;
@@ -1123,7 +1324,7 @@ function settingsForm(){const fields=[["players","Players",[2,3,4,5]],["rounds",
   for(const [k] of fields)$("setting-"+k).value=String(settings[k]);
 }
 function askNew(fast){const proceed=()=>fast?startMatch(true):openRooms();if(!saved||saved.state?.result&&saved.state.round>=saved.state.rules.rounds){proceed();return}modal("Start a new match?","<p>Your saved match will be replaced when the new deal begins. Your statistics will remain.</p>",[{text:"Cancel",click:closeModal},{text:"Continue",primary:true,click:()=>{closeModal();proceed()}}])}
-function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.5.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.10.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $("talkBtn").onclick=()=>openTalk();$("roundHistoryBtn").onclick=openRoundHistory;$("playBtn").onclick=$("classicBtn").onclick=()=>askNew(false);$("quickBtn").onclick=()=>askNew(true);$("resumeBtn").onclick=resume;
 $("onlineBtn").onclick=()=>modal("Friends' room","<p>Online multiplayer and private rooms are planned for a later release. In the current version you can select a practice room, join computer opponents and play a complete match offline.</p>");
 $("ruleFoot").onclick=$("rulesBtn").onclick=$("gameRules").onclick=rules;$("settingsBtn").onclick=settingsForm;
