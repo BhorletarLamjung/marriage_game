@@ -474,7 +474,8 @@ const Marriage = (() => {
     return search((1<<cards.length)-1);
   }
   function takeCards(player,cards){const ids=new Set(cards.map(c=>c.id));player.hand=player.hand.filter(c=>!ids.has(c.id))}
-  function lock(player,cards,type,initial=false){takeCards(player,cards);player.groups.push({cards,type,initial})}
+  function lock(player,cards,type,initial=false){takeCards(player,cards);player.groups.push({cards,type,initial});if(type==="tannela")audioEvent("tannela")}
+  function audioEvent(type){if(typeof window!=="undefined"&&typeof window.marriageSound==="function")window.marriageSound(type)}
   const owned=p=>p.hand.concat(p.groups.flatMap(g=>g.cards));
   const exposed=p=>p.groups.filter(g=>g.initial).length;
   const primaryCount=(p,rules)=>exposed(p)+bestPure(p.hand,rules,Math.max(0,3-exposed(p))).length;
@@ -518,7 +519,7 @@ const Marriage = (() => {
     else pairs(p.hand,s.rules).slice(0,7).forEach(g=>lock(p,g,"duplee"));
     p.route=route;
     p.seen=s.rules.revealTiming==="immediate"||s.phase==="draw";
-    p.pendingSeen=!p.seen;
+    p.pendingSeen=!p.seen;audioEvent(p.seen?"maal":"show");
     log(s,NAMES[i]+" showed "+(route==="sequence"?"three pure groups":"seven Duplees")+".");
     return true;
   }
@@ -540,15 +541,15 @@ const Marriage = (() => {
     if(source==="stock"&&!refill(s,rng)){endRound(s,null,"stock exhausted");return false}
     if(source!=="stock"&&source!=="discard")return false;
     const c=source==="stock"?s.stock.pop():s.discard.pop();
-    s.players[i].hand.push(c);s.players[i].draws++;s.players[i].lastDraw={source,card:source==="discard"?{...c}:null};s.drawn=c.id;s.source=source;s.phase="discard";
+    s.players[i].hand.push(c);s.players[i].draws++;s.players[i].lastDraw={source,card:source==="discard"?{...c}:null};s.drawn=c.id;s.source=source;s.phase="discard";audioEvent("draw");
     log(s,i===0?"You drew "+name(c)+" from "+source+".":NAMES[i]+" drew from "+source+".");return true;
   }
   function canDiscard(s,i,id){return needActive(s,i)&&s.phase==="discard"&&s.players[i].hand.some(c=>c.id===id)&&!(s.source==="discard"&&id===s.drawn)}
-  function revealPending(p){if(p.pendingSeen){p.pendingSeen=false;p.seen=true}}
+  function revealPending(p){if(p.pendingSeen){p.pendingSeen=false;p.seen=true;audioEvent("maal")}}
   function discard(s,i,id){
     if(!canDiscard(s,i,id))return false;const p=s.players[i],c=p.hand.find(c=>c.id===id);
     takeCards(p,[c]);s.discard.push(c);p.lastDiscard={...c};log(s,NAMES[i]+(i===0?" discarded ":" discarded ")+name(c)+".");
-    revealPending(p);s.active=(i+1)%s.players.length;s.phase="draw";s.source=null;s.drawn=null;s.turn++;return true;
+    audioEvent("discard");revealPending(p);s.active=(i+1)%s.players.length;s.phase="draw";s.source=null;s.drawn=null;s.turn++;return true;
   }
   const valueOf=(c,tiplu,rules)=>({ordinary:0,joker:0,jhiplu:2,poplu:2,tiplu:3,alter:5,lamphe:5,master:10})[kind(c,tiplu,rules)]||0;
   function finishPlan(s,i,specific=null){
@@ -601,7 +602,7 @@ const Marriage = (() => {
     const fees=s.players.map((p,i)=>winner===null||i===winner?0:(p.seen?3:10)+extra);
     const bonus=fees.reduce((a,b)=>a+b,0);
     const rows=s.players.map((p,i)=>{let game=winner===null?0:i===winner?bonus:-fees[i],net=N*recognized[i]-T,score=net+game;return {id:i,seen:p.seen,raw:raw[i].points,breakdown:raw[i],recognized:recognized[i],net,game,score}});
-    s.totals=s.totals.map((t,i)=>t+rows[i].score);s.result={winner,reason,rows,totalMaal:T,totals:[...s.totals]};s.phase="finished";return s.result;
+    s.totals=s.totals.map((t,i)=>t+rows[i].score);s.result={winner,reason,rows,totalMaal:T,totals:[...s.totals]};s.phase="finished";audioEvent(winner===null?"end":winner===0?"win":"finish");return s.result;
   }
   function cardUtility(c,h,p,s){
     let v=c.kind==="master"?22:c.kind==="lamphe"?14:0;
@@ -1004,9 +1005,9 @@ function syncDrawClock(fromTick=false){
 function activateGame(){ document.body.classList.add("game-active");$("lobby").hidden=true;$("game").hidden=false;window.scrollTo(0,0) }
 function startMatch(fast,opts={}){
  clearTimeout(timer);resetTalk();serial++;quick=fast;const room=PR.get(opts.roomId);const rules={...settings,...(opts.rules||{}),...(room?{mode:room.mode,difficulty:room.difficulty}:{}),...(opts.players?{players:opts.players}:{}),...(opts.rounds?{rounds:opts.rounds}:{}),speed:fast?120:(opts.rules?.speed||settings.speed)};
- state=M.createRound(rules,1,[]);state.roomId=room?.id||null;selected=null;arranged.clear();sortCards(own().hand);hint="";activateGame();render();schedule()
+ state=M.createRound(rules,1,[]);v10Tone("deal");state.roomId=room?.id||null;selected=null;arranged.clear();sortCards(own().hand);hint="";activateGame();render();schedule()
 }
-function nextRound(){if(!state||!state.result)return;if(state.round>=state.rules.rounds){startMatch(quick,{roomId:state.roomId,rules:state.rules});return}clearTimeout(timer);resetTalk();serial++;const roomId=state.roomId;state=M.createRound(state.rules,state.round+1,state.totals);state.roomId=roomId;selected=null;arranged.clear();hint="";sortCards(own().hand);activateGame();render();schedule()}
+function nextRound(){if(!state||!state.result)return;if(state.round>=state.rules.rounds){startMatch(quick,{roomId:state.roomId,rules:state.rules});return}clearTimeout(timer);resetTalk();serial++;const roomId=state.roomId;state=M.createRound(state.rules,state.round+1,state.totals);v10Tone("deal");state.roomId=roomId;selected=null;arranged.clear();hint="";sortCards(own().hand);activateGame();render();schedule()}
 function resume(){if(!validSaved(saved)){saved=null;updateStats();return}clearTimeout(timer);resetTalk();serial++;state=saved.state;quick=saved.quick;selected=null;arranged.clear();hint="";activateGame();render();if(state.result)completeRound();else schedule()}
 function leave(){clearTimeout(timer);resetTalk();resetDrawClock();serial++;persist();state=null;document.body.classList.remove("game-active");$("game").hidden=true;$("lobby").hidden=false;window.scrollTo(0,0)}
 function render(){
@@ -1076,7 +1077,7 @@ function settingsForm(){const fields=[["players","Players",[2,3,4,5]],["rounds",
   for(const [k] of fields)$("setting-"+k).value=String(settings[k]);
 }
 function askNew(fast){const proceed=()=>fast?startMatch(true):openRooms();if(!saved||saved.state?.result&&saved.state.round>=saved.state.rules.rounds){proceed();return}modal("Start a new match?","<p>Your saved match will be replaced when the new deal begins. Your statistics will remain.</p>",[{text:"Cancel",click:closeModal},{text:"Continue",primary:true,click:()=>{closeModal();proceed()}}])}
-function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.1.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.2.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $("talkBtn").onclick=()=>openTalk();$("roundHistoryBtn").onclick=openRoundHistory;$("playBtn").onclick=$("classicBtn").onclick=()=>askNew(false);$("quickBtn").onclick=()=>askNew(true);$("resumeBtn").onclick=resume;
 $("onlineBtn").onclick=()=>modal("Friends' room","<p>Online multiplayer and private rooms are planned for a later release. In the current version you can select a practice room, join computer opponents and play a complete match offline.</p>");
 $("ruleFoot").onclick=$("rulesBtn").onclick=$("gameRules").onclick=rules;$("settingsBtn").onclick=settingsForm;
@@ -1088,8 +1089,21 @@ $("overlay").onclick=e=>{if(e.target===$("overlay"))closeModal()};document.addEv
 document.addEventListener("visibilitychange",()=>{syncDrawClock();schedule()});
 
 /* V10: optional controls; all moves use the original validated engine entry points. */
-let v10Auto=false,v10Sound=false,v10Audio=null;
-function v10Tone(){if(!v10Sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;v10Audio ||= new A();v10Audio.resume().catch(()=>{});const o=v10Audio.createOscillator(),g=v10Audio.createGain();o.frequency.value=440;g.gain.setValueAtTime(.035,v10Audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,v10Audio.currentTime+.09);o.connect(g);g.connect(v10Audio.destination);o.start();o.stop(v10Audio.currentTime+.1)}catch(e){}}
+let v10Auto=false,v10Sound=true,v10Audio=null,v10AudioTail=0;
+try{v10Sound=localStorage.getItem("marriage-sound")!=="off"}catch(e){}
+function unlockSound(){if(!v10Sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;v10Audio ||= new A();if(v10Audio.state==="suspended")v10Audio.resume().catch(()=>{})}catch(e){}}
+document.addEventListener("pointerdown",unlockSound,true);document.addEventListener("keydown",unlockSound,true);
+function v10Tone(type="preview"){
+ if(!v10Sound||document.hidden)return;try{unlockSound();const a=v10Audio;if(!a)return;const now=a.currentTime,t=Math.max(now+.012,Math.min(v10AudioTail,now+.65));let end=t;
+ function note(f,offset,d=.13,vol=.075){const o=a.createOscillator(),g=a.createGain(),at=t+offset;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(a.destination);o.start(at);o.stop(at+d+.01);end=Math.max(end,at+d)}
+ function card(offset,d=.075,vol=.13,cut=1800){const n=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const b=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();b.buffer=n;f.type="bandpass";f.frequency.value=cut;f.Q.value=.65;g.gain.value=vol;b.connect(f);f.connect(g);g.connect(a.destination);b.start(t+offset);end=Math.max(end,t+offset+d)}
+ function melody(freqs,step=.105){freqs.forEach((f,i)=>note(f,i*step,.24,.065))}
+ switch(type){case "deal":for(let i=0;i<14;i++)card(i*.055,.075,.17,1500+i%3*400);break;case "draw":card(0,.11,.13,2400);break;case "discard":card(0,.085,.25,950);note(125,.005,.065,.065);break;case "show":melody([392,494,587]);break;case "maal":melody([523,659,784,1047]);break;case "tannela":melody([659,784,988,1319],.085);break;case "win":melody([523,659,784,1047,784,1047],.12);break;case "finish":melody([392,494,587],.14);break;case "end":melody([440,330],.15);break;default:note(660,0,.16)}v10AudioTail=end+.025;
+ }catch(e){}
+}
+window.marriageSound=v10Tone;
+function paintSound(){ $("v10Sound").setAttribute("aria-pressed",String(v10Sound));$("v10Sound").textContent="Sound: "+(v10Sound?"On":"Off") }
+paintSound();
 function moveHandCard(from,to,after){if(!state||state.result||from===to)return;const h=own().hand;const i=h.findIndex(c=>c.id===from);if(i<0||!h.some(c=>c.id===to))return;const [card]=h.splice(i,1);h.splice(h.findIndex(c=>c.id===to)+(after?1:0),0,card);v10Auto=false;$("v10Auto").textContent="Auto arrange: Off";$("v10Auto").setAttribute("aria-pressed","false");arranged.clear();hint="Manual arrangement saved.";render()}
 let handGesture=null, suppressCardClick=0;
 function v10Render(canDraw,canThrow){$("v10Draw").hidden=!canDraw;$("v10Take").disabled=$("discardPile").disabled;$("v10Drop").hidden=!canThrow;for(const b of $("hand").querySelectorAll("[data-card-id]")){b.draggable=false;}}
@@ -1097,13 +1111,13 @@ const handArea=$("hand");
 function clearHandGesture(){document.querySelectorAll(".v10-drag,.reorder-target,.v10-drop.over").forEach(b=>b.classList.remove("v10-drag","reorder-target","over"));handGesture=null;}
 handArea.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-card-id]");if(!b||!state||state.result||e.button!==0||handGesture)return;handGesture={id:Number(b.dataset.cardId),pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,round:state};});
 document.addEventListener("pointermove",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<7)return;g.moved=true;e.preventDefault();document.querySelectorAll(".v10-drag,.reorder-target,.v10-drop.over").forEach(b=>b.classList.remove("v10-drag","reorder-target","over"));handArea.querySelector('[data-card-id="'+g.id+'"]')?.classList.add("v10-drag");const t=document.elementFromPoint(e.clientX,e.clientY);t?.closest("#hand [data-card-id]")?.classList.add("reorder-target");if(t?.closest("#v10Drop"))$("v10Drop").classList.add("over");},{passive:false});
-document.addEventListener("pointerup",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t?.closest("#hand [data-card-id]");clearHandGesture();if(!g.moved)return;suppressCardClick=Date.now()+350;if(state!==g.round||state.result)return;if(b){const r=b.getBoundingClientRect();moveHandCard(g.id,Number(b.dataset.cardId),e.clientX>r.left+r.width/2)}else if(t?.closest("#v10Drop")&&M.canDiscard(state,0,g.id)){selected=g.id;v10Tone();doDiscard()}});
+document.addEventListener("pointerup",e=>{const g=handGesture;if(!g||g.pointer!==e.pointerId)return;const t=document.elementFromPoint(e.clientX,e.clientY),b=t?.closest("#hand [data-card-id]");clearHandGesture();if(!g.moved)return;suppressCardClick=Date.now()+350;if(state!==g.round||state.result)return;if(b){const r=b.getBoundingClientRect();moveHandCard(g.id,Number(b.dataset.cardId),e.clientX>r.left+r.width/2)}else if(t?.closest("#v10Drop")&&M.canDiscard(state,0,g.id)){selected=g.id;doDiscard()}});
 document.addEventListener("pointercancel",clearHandGesture);window.addEventListener("blur",clearHandGesture);handArea.addEventListener("click",e=>{if(Date.now()<suppressCardClick){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 $("v10Auto").onclick=()=>{v10Auto=!v10Auto;$("v10Auto").setAttribute("aria-pressed",String(v10Auto));$("v10Auto").textContent="Auto arrange: "+(v10Auto?"On":"Off");if(v10Auto&&state&&!state.result)doArrange()};
-$("v10Sound").onclick=()=>{v10Sound=!v10Sound;$("v10Sound").setAttribute("aria-pressed",String(v10Sound));$("v10Sound").textContent="Sound: "+(v10Sound?"On":"Off");v10Tone()};
-$("v10Stock").onclick=()=>{v10Tone();draw("stock")};$("v10Take").onclick=()=>{v10Tone();draw("discard")};
-$("v10Drop").ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect="move";$("v10Drop").classList.add("over")};$("v10Drop").ondragleave=()=>$("v10Drop").classList.remove("over");$("v10Drop").ondrop=e=>{e.preventDefault();$("v10Drop").classList.remove("over");const raw=e.dataTransfer.getData("text/plain");if(!/^\d+$/.test(raw)||!state||!M.canDiscard(state,0,Number(raw)))return;selected=Number(raw);v10Tone();doDiscard()};
+$("v10Sound").onclick=()=>{v10Sound=!v10Sound;try{localStorage.setItem("marriage-sound",v10Sound?"on":"off")}catch(e){}paintSound();if(v10Sound)v10Tone();else if(v10Audio){v10Audio.close().catch(()=>{});v10Audio=null;v10AudioTail=0}};
+$("v10Stock").onclick=()=>{draw("stock")};$("v10Take").onclick=()=>{draw("discard")};
+$("v10Drop").ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect="move";$("v10Drop").classList.add("over")};$("v10Drop").ondragleave=()=>$("v10Drop").classList.remove("over");$("v10Drop").ondrop=e=>{e.preventDefault();$("v10Drop").classList.remove("over");const raw=e.dataTransfer.getData("text/plain");if(!/^\d+$/.test(raw)||!state||!M.canDiscard(state,0,Number(raw)))return;selected=Number(raw);doDiscard()};
 $("v10Help").onclick=()=>modal("Quick help · सहायता",'<p>Draw one card, then select a card and press Discard. Drag cards within your hand to rearrange them on desktop or touchscreen. Drag a legal card to the discard zone to discard. Manual order is retained after drawing and discarding when Auto arrange is off.</p><p>एउटा कार्ड तान्नुहोस्। त्यसपछि एउटा कार्ड छानेर फाल्नुहोस्।</p><p>Show three pure groups or seven Duplees to reveal Maal. Use Arrange to group cards without locking them.</p><p>माल हेर्न तीन शुद्ध समूह वा सात डुप्ली देखाउनुहोस्।</p><p>Auto arrange is optional. The draw timer and all scoring rules remain unchanged.</p>',[{text:"Full rules",click:rules},{text:"Close",primary:true,click:closeModal}]);
 
 /* A downloaded copy always opens at the lobby; the local saved match is optional. */
