@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.10 · म्यारिज</title>
+<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.18 · म्यारिज</title>
 <style>
 :root{color-scheme:dark;--bg:#081f20;--surface:#12332f;--line:#35625a;--gold:#f3c77c;--text:#f4f2e5;--muted:#9bb9ac;--green:#74d79e;--red:#b82c3e;--felt:#17694e;--shadow:0 16px 40px #00191580}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23564a 0,#0b2827 45%,#071c1e 100%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}button,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid transparent;transition:transform .15s,background .15s,border .15s}button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}button:focus-visible,select:focus-visible{outline:3px solid #f8d694;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}button:active:not(:disabled){transform:translateY(1px)}button[hidden],section[hidden],div[hidden]{display:none!important}
@@ -608,8 +608,50 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 .traditional-card .minimalist-face .card-index i{display:flex;align-items:center;justify-content:center;width:24cqw;height:24cqw;line-height:1;font-style:normal}
 .traditional-card .minimalist-face .card-index i svg{display:block;width:100%;height:100%;fill:currentColor}
 .traditional-card .central-suit{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-family:Arial,Helvetica,sans-serif;font-size:64cqw;line-height:1;font-weight:700;color:inherit;pointer-events:none}
+/* V10.18 — lower-weighted fan-deck composition. */
+.traditional-card:not(.selected):has(.minimalist-face),
+.hero-card.traditional-card:has(.minimalist-face),
+.pile button.traditional-card:has(.minimalist-face){
+  background:linear-gradient(145deg,#fff 0%,#fff 74%,#f4f4f1 100%)!important;
+  border:1.5px solid #aeb3b4!important;
+  border-radius:8%;
+  color:#303334;
+  box-shadow:0 3px 5px #00170e70,inset 0 0 0 1px #fff;
+}
+.traditional-card.red:has(.minimalist-face),.hero-card.traditional-card.red:has(.minimalist-face){color:#e31325}
+.traditional-card .minimalist-face:before{inset:1.5%;border:0}
+.traditional-card .minimalist-face .card-index{left:7%;top:4%;width:32cqw;min-width:32cqw;align-items:flex-start;gap:0}
+.traditional-card .minimalist-face .card-index b,
+.traditional-card .minimalist-face.ten-index .card-index b{
+  font-family:"Marriage Rank V107","Roboto Condensed","Arial Narrow",sans-serif;
+  font-size:39cqw;line-height:.94;font-weight:700;letter-spacing:-.035em;
+}
+.traditional-card .minimalist-face .card-index i{width:28cqw;height:28cqw;margin-top:1cqw;display:grid;place-items:center}
+.traditional-card .minimalist-face .card-index i svg{width:100%;height:100%;fill:currentColor}
+.traditional-card .minimalist-face .central-suit{left:62%;top:66%;width:57cqw;height:57cqw;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.traditional-card .minimalist-face .central-suit svg{width:100%;height:100%;display:block;fill:currentColor}
+.traditional-card .minimalist-face .central-suit.court-suit{left:70%;top:70%;width:50cqw;height:50cqw;opacity:.16}
+.traditional-card .court-medallion{position:absolute;left:43%;top:56%;width:68cqw;height:78cqw;transform:translate(-50%,-50%);overflow:hidden;color:currentColor}
+.traditional-card .court-medallion svg{display:block;width:100%;height:100%}
+.traditional-card .court-medallion .skin{fill:#f4c6a4}.traditional-card .court-medallion .hair{fill:#2f3335}
+.traditional-card.red .court-medallion .robe{fill:#e31325}.traditional-card:not(.red) .court-medallion .robe{fill:#303334}
+.traditional-card .court-medallion .gold{fill:#e5b647}.traditional-card .court-medallion .paper{fill:#fffdf7}
+.deckback{background-color:#202d63!important;background-image:linear-gradient(45deg,transparent 46%,#c7d0ea55 47% 52%,transparent 53%),linear-gradient(-45deg,transparent 46%,#c7d0ea55 47% 52%,transparent 53%)!important;background-size:14px 14px!important;border:4px solid #f8f6ed!important;box-shadow:0 0 0 2px #9da3aa,-4px 5px 0 #777c82!important}
+.deckback:before{content:"MARRIAGE\A NEPAL";white-space:pre;inset:27% 13%;border:2px solid #cbd3e0;border-radius:45% 45% 38% 38%;background:#283870;color:#eff1f7;font:800 clamp(8px,1.2vw,15px)/1.05 "Marriage Rank V107",sans-serif;letter-spacing:.03em;transform:rotate(-5deg)}
+.deckback:after{content:"♠ ♥ ♦ ♣";inset:auto 17% 10%;height:auto;border:0;border-radius:0;color:#d8def1;font-size:10px;text-align:center;letter-spacing:2px}
 </style>
-<meta name="application-version" content="10.10"></head>
+<style>
+.rule-grid:has(.opening-cards){grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opening-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px auto}
+.opening-cards .meld{gap:4px;padding:6px;background:#16483b;border:1px solid #c6a75e}
+.opening-cards .mini-face.traditional-card{width:clamp(34px,11vw,55px);min-width:0;max-width:none;height:auto;aspect-ratio: .7;flex:none}
+@media(prefers-reduced-motion:no-preference){.opening-cards .meld{animation:openingDeal .19s ease-out}}
+@keyframes openingDeal{from{opacity:.2;transform:translateY(9px) scale(.96)}}
+</style><style>
+/* Keep the discard rank and both suit symbols in the same ink as the hand. */
+#discardPile.traditional-card.red,
+.flight-card.traditional-card.red{color:#e31325;-webkit-text-fill-color:currentColor}
+</style><meta name="application-version" content="10.18"></head>
 <body>
 <div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">♠</div><div><div class="brand-name">Marriage Nepal</div><div class="brand-sub">म्यारिज · नेपाली तास</div></div></div><div class="top-actions"><button class="coin-wallet-btn" id="lobbyCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><div class="pill wins-pill"><span class="gold">♛</span> <span id="winsTop">0 wins</span></div><button class="btn ghost small" id="statsBtn">My stats</button><button class="btn ghost small" id="settingsBtn" aria-label="Settings">⚙</button></div></header>
@@ -623,9 +665,9 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 </section>
 <section id="game" hidden="">
 <div class="game-heading"><div class="heading-left"><button class="btn ghost small" id="leaveBtn">Lobby</button><div><h2 id="tableTitle">Chautari</h2><p id="roundLabel" class="round-banner">Round 1 · 5 players</p></div></div><div class="game-controls"><button class="coin-wallet-btn" id="gameCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><button class="btn ghost small" id="tableThemeBtn">Table</button><button class="btn ghost small" id="gameRules">Rules</button><button class="btn ghost small" id="scoreBtn">Scores</button><button class="btn ghost small" id="newBtn">New match</button></div></div>
-<div class="game-stage"><div class="felt" aria-hidden="true"><div class="table-insignia">♠<span>Marriage Nepal</span></div></div><div class="arena"><div class="player-row" id="bots"></div><div class="middle"><div class="turn-row"><div class="turn-label" id="turnLabel" role="status">Your turn — draw a card</div><div id="drawClock" class="draw-clock" role="timer" aria-label="Draw / discard time (each)" hidden=""><span class="clock-track" aria-hidden="true"><span class="clock-fill"></span></span><strong id="drawClockText">5s</strong></div></div><div class="piles" id="tablePiles"><div class="pile"><button id="drawBtn" class="deckback" aria-label="Draw from the stock"></button><span id="stockText">Stock</span><span class="draw-caption" id="stockChoice" hidden="">Draw stock</span></div><div class="pile"><button id="discardPile" aria-label="Draw the top discard"></button><span id="discardText">Discard</span><span class="draw-caption" id="discardChoice" hidden="">Take discard</span></div><div class="pile"><button id="maalPile" class="hidden-maal" aria-label="Maal is hidden" disabled="">?</button><span id="maalText">Maal · hidden</span></div></div><div class="v10-draw-actions" id="v10Draw" hidden><button class="btn green" id="v10Stock">Draw stock · तान्नुहोस्</button><button class="btn ghost" id="v10Take">Take discard · फालेको</button></div><div id="tableResult" class="table-result" hidden=""></div><p class="arena-message" id="arenaMessage">Make three pure groups to reveal the maal.</p></div></div>
+<div class="game-stage"><div class="felt" aria-hidden="true"><div class="table-insignia">♠<span>Marriage Nepal</span></div></div><div class="arena"><div class="player-row" id="bots"></div><div class="middle"><div class="turn-row"><div class="turn-label" id="turnLabel" role="status">Your turn — draw a card</div><div id="drawClock" class="draw-clock" role="timer" aria-label="Draw / discard time (each)" hidden=""><span class="clock-track" aria-hidden="true"><span class="clock-fill"></span></span><strong id="drawClockText">15s</strong></div></div><div class="piles" id="tablePiles"><div class="pile"><button id="drawBtn" class="deckback" aria-label="Draw from the stock"></button><span id="stockText">Stock</span><span class="draw-caption" id="stockChoice" hidden="">Draw stock</span></div><div class="pile"><button id="discardPile" aria-label="Draw the top discard"></button><span id="discardText">Discard</span><span class="draw-caption" id="discardChoice" hidden="">Take discard</span></div><div class="pile"><button id="maalPile" class="hidden-maal" aria-label="Maal is hidden" disabled="">?</button><span id="maalText">Maal · hidden</span></div></div><div class="v10-draw-actions" id="v10Draw" hidden><button class="btn green" id="v10Stock">Draw stock · तान्नुहोस्</button><button class="btn ghost" id="v10Take">Take discard · फालेको</button></div><div id="tableResult" class="table-result" hidden=""></div><p class="arena-message" id="arenaMessage">Make three pure groups to reveal the maal.</p></div></div>
 
-<div class="hand-panel"><div class="hand-header"><div class="player-self" id="selfPlayer"><div class="self-medallion" aria-hidden="true">♠</div><span class="self-name">You</span><button id="talkBtn" class="talk-trigger" type="button" aria-label="Open Table Talk" title="Table Talk · गफगाफ">☺</button></div><div class="hand-title">Your hand <span id="handCount">21 cards</span></div><div class="hand-metrics"><div class="metric" id="pureMetric">Pure <b id="seqCount">0</b>/3</div><div class="metric" id="dupleeMetric">Duplees <b id="pairCount">0</b></div><div class="metric" id="maalMetric" hidden="">Maal <b id="maalCount">0</b></div></div></div><div class="meld-panel" id="meldPanel" hidden=""><span class="meld-label">Shown / locked</span><div class="melds" id="melds"></div></div><div class="v10-tools"><span class="v10-badge">V10</span><button class="btn ghost small" id="v10Auto" aria-pressed="false">Auto arrange: Off</button><button class="btn ghost small" id="v10Sound" aria-pressed="false">Sound: Off</button><button class="btn ghost small" id="v10Help">Quick help · सहायता</button><div class="v10-drop" id="v10Drop" hidden>Drop card here to discard</div></div><div class="hand-grid" id="hand" aria-label="Your cards"></div><div class="hand-actions"><div class="group"><button class="btn ghost" id="sortSuit">By suit</button><button class="btn ghost" id="sortRank">By rank</button><button class="btn ghost" id="arrangeBtn">Arrange</button></div><div class="group"><button class="btn ghost" id="exposeBtn">Expose Tannela</button><button class="btn green" id="revealBtn">Show</button><button class="btn ghost" id="declareBtn">Declare</button><button class="btn primary" id="throwBtn" disabled="">Discard card</button></div></div><div class="status-line" id="routeStatus"></div><p class="hand-hint" id="hint" aria-live="polite">Tap the stock or discard pile to draw a card.</p></div>
+<div class="hand-panel"><div class="hand-header"><div class="player-self" id="selfPlayer"><div class="self-medallion" aria-hidden="true">♠</div><span class="self-name">You</span><button id="talkBtn" class="talk-trigger" type="button" aria-label="Open Table Talk" title="Table Talk · गफगाफ">☺</button></div><div class="hand-title">Your hand <span id="handCount">21 cards</span></div><div class="hand-metrics"><div class="metric" id="pureMetric">Pure <b id="seqCount">0</b>/3</div><div class="metric" id="dupleeMetric">Duplees <b id="pairCount">0</b></div><div class="metric" id="maalMetric" hidden="">Maal <b id="maalCount">0</b></div></div></div><div class="meld-panel" id="meldPanel" hidden=""><span class="meld-label">Shown / locked</span><div class="melds" id="melds"></div></div><div class="v10-tools"><span class="v10-badge">V10</span><button class="btn ghost small" id="v10Auto" aria-pressed="false">Auto arrange: Off</button><button class="btn ghost small" id="v10Sound" aria-pressed="false">Sound: Off</button><button class="btn ghost small" id="v10Help">Quick help · सहायता</button><div class="v10-drop" id="v10Drop" hidden>Drop card here to discard</div></div><div class="hand-grid" id="hand" aria-label="Your cards"></div><div class="hand-actions"><div class="group"><button class="btn ghost" id="sortSuit">By suit</button><button class="btn ghost" id="sortRank">By rank</button><button class="btn ghost" id="arrangeBtn">Arrange</button></div><div class="group"><button class="btn green" id="revealBtn">Show</button><button class="btn ghost" id="declareBtn">Declare</button><button class="btn primary" id="throwBtn" disabled="">Discard card</button></div></div><div class="status-line" id="routeStatus"></div><p class="hand-hint" id="hint" aria-live="polite">Tap the stock or discard pile to draw a card.</p></div>
 <div class="log"><strong>Table log</strong><span id="logText" aria-live="polite">Cards have been dealt.</span><button class="textbtn" id="historyBtn" style="margin-left:auto;white-space:nowrap">View log</button></div>
 </div>
 </section>
@@ -636,7 +678,7 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 const Marriage = (() => {
   "use strict";
   const SUITS = ["♠", "♥", "♣", "♦"], RANKS = ["", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
-  const DEFAULTS = {players:5, rounds:5, mode:"murder", alter:true, masterPrimary:true, lamphePairs:true, seenWildDiscard:false, revealTiming:"after", initialTannelaRequiresSeen:true, unseenSpecial:false, doubleTiplu:8, lampheTannela:45, stockRule:"reshuffle", difficulty:"normal", speed:500, drawSeconds:8};
+  const DEFAULTS = {players:5, rounds:5, mode:"murder", alter:true, masterPrimary:true, lamphePairs:true, seenWildDiscard:false, revealTiming:"after", initialTannelaRequiresSeen:true, unseenSpecial:false, doubleTiplu:8, lampheTannela:45, stockRule:"reshuffle", difficulty:"normal", speed:500, drawSeconds:15};
   const identity = c => c.kind === "normal" ? c.s + ":" + c.r : c.kind;
   const name = c => c.kind === "normal" ? RANKS[c.r]+SUITS[c.s] : c.kind === "lamphe" ? "Lamphe" : "Master";
   const isNormal = c => c.kind === "normal";
@@ -711,21 +753,29 @@ const Marriage = (() => {
     return search((1<<cards.length)-1);
   }
   function takeCards(player,cards){const ids=new Set(cards.map(c=>c.id));player.hand=player.hand.filter(c=>!ids.has(c.id))}
-  function lock(player,cards,type,initial=false){takeCards(player,cards);player.groups.push({cards,type,initial});if(type==="tannela")audioEvent("tannela")}
+  function lock(player,cards,type,initial=false){takeCards(player,cards);player.groups.push({cards,type,initial});if(type==="tannela"&&!initial)audioEvent("tannela")}
   function audioEvent(type){if(typeof window!=="undefined"&&typeof window.marriageSound==="function")window.marriageSound(type)}
   const owned=p=>p.hand.concat(p.groups.flatMap(g=>g.cards));
   const exposed=p=>p.groups.filter(g=>g.initial).length;
   const primaryCount=(p,rules)=>exposed(p)+bestPure(p.hand,rules,Math.max(0,3-exposed(p))).length;
   const canSequence=(p,rules)=>!p.route&&primaryCount(p,rules)>=3;
   const canDuplee=(p,rules)=>!p.route&&exposed(p)===0&&pairs(p.hand,rules).length>=7;
+  // Seat 0 is at the bottom. Opponents sit left to right across the top.
+  const nextSeat=(seat,count)=>(seat+count-1)%count;
   function createRound(rules=DEFAULTS,round=1,totals=[],rng=Math.random){
     rules={...DEFAULTS,...rules};
     rules.players=Math.max(2,Math.min(5,Number(rules.players)||5));
     const shoe=shuffle(deck(),rng);const players=Array.from({length:rules.players},(_,i)=>({id:i,hand:[],groups:[],route:null,seen:false,pendingSeen:false,draws:0,firstDeal:[],lastDraw:null,lastDiscard:null}));
-    for(let d=0;d<21;d++) for(const p of players)p.hand.push(shoe.pop());
+    const count=players.length,dealer=(count+1-((round-1)%count))%count;
+    const first=nextSeat(dealer,count);
+    let seat=first;
+    for(let d=0;d<21*count;d++){
+      players[seat].hand.push(shoe.pop());
+      seat=nextSeat(seat,count);
+    }
     for(const p of players)p.firstDeal=p.hand.map(c=>c.id);
-    const initial=shoe.pop(), dealer=(rules.players+round-2)%rules.players;
-    return {rules,round,players,stock:shoe,discard:[initial],tiplu:null,dealer,active:(dealer+1)%rules.players,phase:"draw",drawn:null,source:null,turn:1,history:["21 cards dealt to each player."],totals:Array.from({length:rules.players},(_,i)=>totals[i]||0),result:null};
+    const initial=shoe.pop();
+    return {rules,round,players,stock:shoe,discard:[initial],tiplu:null,dealer,active:first,phase:"draw",drawn:null,source:null,turn:1,history:["21 cards dealt to each player."],totals:Array.from({length:rules.players},(_,i)=>totals[i]||0),result:null};
   }
   const NAMES=["You","Bishal","Nisha","Kiran","Maya"];
   function log(s,msg){s.history.unshift(msg);s.history=s.history.slice(0,150)}
@@ -786,7 +836,7 @@ const Marriage = (() => {
   function discard(s,i,id){
     if(!canDiscard(s,i,id))return false;const p=s.players[i],c=p.hand.find(c=>c.id===id);
     takeCards(p,[c]);s.discard.push(c);p.lastDiscard={...c};log(s,NAMES[i]+(i===0?" discarded ":" discarded ")+name(c)+".");
-    audioEvent("discard");revealPending(p);s.active=(i+1)%s.players.length;s.phase="draw";s.source=null;s.drawn=null;s.turn++;return true;
+    audioEvent("discard");revealPending(p);s.active=nextSeat(i,s.players.length);s.phase="draw";s.source=null;s.drawn=null;s.turn++;return true;
   }
   const valueOf=(c,tiplu,rules)=>({ordinary:0,joker:0,jhiplu:2,poplu:2,tiplu:3,alter:5,lamphe:5,master:10})[kind(c,tiplu,rules)]||0;
   function finishPlan(s,i,specific=null){
@@ -850,10 +900,15 @@ const Marriage = (() => {
     return v;
   }
   function botShow(s,i,rng){let p=s.players[i];if(p.route)return;let seq=canSequence(p,s.rules),dub=canDuplee(p,s.rules);if(dub&&(!seq||pairs(p.hand,s.rules).length>=8))show(s,i,"duplee",rng);else if(seq)show(s,i,"sequence",rng)}
+  function autoExposeOpening(s,i){
+    const p=s.players[i];
+    if(p.draws||exposed(p)>=3)return [];
+    return initialOptions(s,i).slice(0,3-exposed(p)).filter(g=>expose(s,i,g.map(c=>c.id)));
+  }
   function botTurn(s,i,rng=Math.random){
     if(!needActive(s,i)||s.phase!=="draw")return;
     let p=s.players[i];
-    if(!p.draws&&pairs(p.hand,s.rules).length<6){for(const g of initialOptions(s,i).slice(0,3))expose(s,i,g.map(c=>c.id))}
+    autoExposeOpening(s,i);
     botShow(s,i,rng);p=s.players[i];
     let top=s.discard.at(-1),choice=allowedDiscardDraw(s,i)&&top;
     let useDiscard=choice&&(p.route==="duplee"||cardUtility(top,p.hand,p,s)>(s.rules.difficulty==="hard"?4.2:5.5));
@@ -873,7 +928,7 @@ const Marriage = (() => {
     if(s.result&&s.result.rows.reduce((x,r)=>x+r.score,0)!==0)throw Error("Round scores are not zero sum");
     return true;
   }
-  return {DEFAULTS,SUITS,RANKS,NAMES,deck,shuffle,name,identity,kind,same,isWild,naturalRun,tannela,trial,pure,valid,pairs,bestPure,partition,owned,exposed,primaryCount,canSequence,canDuplee,createRound,initialOptions,expose,show,allowedDiscardDraw,draw,canDiscard,discard,finishPlan,declare,maalScore,playerScore,endRound,botTurn,valueOf,log,assertInvariant};
+  return {DEFAULTS,SUITS,RANKS,NAMES,deck,shuffle,name,identity,kind,same,isWild,naturalRun,tannela,trial,pure,valid,pairs,bestPure,partition,owned,exposed,primaryCount,canSequence,canDuplee,createRound,initialOptions,expose,show,allowedDiscardDraw,draw,canDiscard,discard,finishPlan,declare,maalScore,playerScore,endRound,autoExposeOpening,botTurn,valueOf,log,assertInvariant};
 })();
 if(typeof module!=="undefined")module.exports=Marriage;
 
@@ -1003,7 +1058,7 @@ const decisionClock=new DrawDecisionClock();let drawInterval=null;
 function read(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return v??fallback}catch{return fallback}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let settings={...M.DEFAULTS,...read(STORAGE+"-settings",{})},stats={rounds:0,wins:0,matches:0,matchWins:0,net:0,...read(STORAGE+"-stats",{})};
-if(![0,8,10,15].includes(Number(settings.drawSeconds)))settings.drawSeconds=8;
+if(![0,8,10,15].includes(Number(settings.drawSeconds)))settings.drawSeconds=M.DEFAULTS.drawSeconds;
 let saved=read(STORAGE+"-match",null);
 function validSaved(s){try{return s&&s.version===1&&s.state&&M.assertInvariant(s.state)}catch{return false}}
 if(!validSaved(saved))saved=null;
@@ -1135,16 +1190,21 @@ function sortCards(hand,mode=sortMode){return hand.sort((a,b)=>{if(a.kind!=="nor
 function currentMaal(){return own().seen||state.result?state.tiplu:null}
 function knownKind(c){return M.kind(c,currentMaal(),state.rules)}
 function cardClass(c){let cls=c.kind==="normal"?c.s===1||c.s===3?"red":"":c.kind==="master"?"master":"special";if(currentMaal()){const k=knownKind(c);if(!["ordinary","joker"].includes(k))cls+=" positive-maal";else if(k==="joker")cls+=" ordinary-joker"}return cls}
-// V10.10: exactly two suit symbols on every standard card.
+// V10.18: lower-weighted fan-deck composition with original vector court figures.
 function faceMarkup(c,mark=""){
   const normal=c.kind==="normal",rank=normal?M.RANKS[c.r]:c.kind==="lamphe"?"L":"W",suit=normal?M.SUITS[c.s]:c.kind==="lamphe"?"✦":"★";
-  const suitPaths={"♦":"M12 0 L24 12 L12 24 L0 12 Z","♥":"M12 24 C9 20 0 13 0 7 C0 -1 9 -2 12 5 C15 -2 24 -1 24 7 C24 13 15 20 12 24 Z","♠":"M12 0 C9 4 0 10 0 15 C0 22 8 23 11 17 L8 24 H16 L13 17 C16 23 24 22 24 15 C24 10 15 4 12 0 Z","♣":"M12 0 A6 6 0 0 1 17 10 A6 6 0 1 1 14 19 L17 24 H7 L10 19 A6 6 0 1 1 7 10 A6 6 0 0 1 12 0 Z"};
-  const cornerSuit=normal?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+suitPaths[suit]+'"/></svg>':suit;
+  const suitPaths={"♦":"M12 0 Q17 7 24 12 Q17 17 12 24 Q7 17 0 12 Q7 7 12 0Z","♥":"M12 24C9 20 0 13 0 7C0 0 8-2 12 5C16-2 24 0 24 7C24 13 15 20 12 24Z","♠":"M12 0C9 5 0 10 0 15C0 22 8 23 11 17Q10 21 7 24H17Q14 21 13 17C16 23 24 22 24 15C24 10 15 5 12 0Z","♣":"M12 0C5 0 4 7 8 11C0 7-3 19 4 21C7 22 10 20 11 17Q10 21 7 24H17Q14 21 13 17C14 20 17 22 20 21C27 19 24 7 16 11C20 7 19 0 12 0Z"};
+  const suitSVG=normal?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+suitPaths[suit]+'"/></svg>':suit;
+  const cornerSuit=suitSVG;
   const top='<span class="card-index card-index-top"><b>'+rank+'</b><i>'+cornerSuit+'</i></span>';
   const corners=top+(normal?'':'<span class="card-index card-index-bottom" aria-hidden="true"><b>'+rank+'</b><i>'+suit+'</i></span>');
   let artwork="";
-  if(normal){
-    artwork='<span class="central-suit" aria-hidden="true">'+suit+'</span>';
+  if(normal&&c.r>=11){
+    const crown=c.r===13?'M18 18L25 7L32 18L39 7L46 18L43 27H21Z':c.r===12?'M19 18L24 8L32 17L40 8L45 18L42 27H22Z':'M22 14L27 7L32 14L37 7L42 14L40 23H24Z';
+    const collar=c.r===11?'M19 50L32 61L45 50L50 75H14Z':'M17 51L32 63L47 51L53 76H11Z';
+    artwork='<span class="central-suit court-suit" aria-hidden="true">'+suitSVG+'</span><span class="court-medallion" aria-hidden="true"><svg viewBox="0 0 64 84"><path class="paper" d="M9 2H55V82H9Z"/><path class="robe" d="'+collar+'"/><path class="hair" d="M18 25Q18 12 32 12Q48 13 46 34L42 52H21L17 35Z"/><ellipse class="skin" cx="32" cy="34" rx="11" ry="15"/><path class="gold" d="'+crown+'"/><circle cx="28" cy="34" r="1.2" fill="#303334"/><path d="M28 43Q32 46 36 43" fill="none" stroke="#9f5f52" stroke-width="1.2"/><path class="gold" d="M18 58L25 54L32 63L39 54L46 58L43 76H21Z" opacity=".8"/></svg></span>';
+  }else if(normal){
+    artwork='<span class="central-suit" aria-hidden="true">'+suitSVG+'</span>';
   }else{
     artwork='<span class="special-emblem" aria-hidden="true"><span class="emblem-star">'+suit+'</span><span class="emblem-title">'+(c.kind==="lamphe"?"LAMPHE":"WILD")+'</span><span class="emblem-points">'+(c.kind==="lamphe"?5:10)+'</span></span>';
   }
@@ -1215,7 +1275,7 @@ function flyCard(origin,target,skin,duration=260){
 function stopDrawInterval(){if(drawInterval!==null){clearInterval(drawInterval);drawInterval=null}}
 function resetDrawClock(){stopDrawInterval();decisionClock.reset();$("drawClock").hidden=true;$("selfPlayer").classList.remove("counting","clock-urgent","clock-paused")}
 function syncDrawClock(fromTick=false){
-  const limit=[0,8,10,15].includes(Number(settings.drawSeconds))?Number(settings.drawSeconds):8;
+  const limit=[0,8,10,15].includes(Number(settings.drawSeconds))?Number(settings.drawSeconds):M.DEFAULTS.drawSeconds;
   const active=state&&!state.result&&state.active===0&&["draw","discard"].includes(state.phase)&&!$("game").hidden&&limit>0;
   if(!active){resetDrawClock();return}
   const paused=document.hidden||!$("overlay").hidden;
@@ -1229,7 +1289,7 @@ function syncDrawClock(fromTick=false){
   if(fromTick&&view.expired){resetDrawClock();handleTurnTimeout();return}
   if(drawInterval===null)drawInterval=setInterval(()=>syncDrawClock(true),80);
 }
-/* V10.10: three missed action deadlines end the local practice match. */
+/* V10.18: three missed action deadlines end the local practice match. */
 function handleTurnTimeout(){
   if(!state||state.result||state.active!==0)return;
   const phase=state.phase;
@@ -1277,8 +1337,6 @@ function render(){
   for(const c of p.hand){const b=document.createElement("button"),isNew=state.drawn===c.id&&state.active===0;renderCard(c,b,"hand-card"+(selected===c.id?" selected":"")+(arranged.has(c.id)?" arranged-group":"")+(arranged.get(c.id)==="start"?" group-start":"")+(isNew?" new-card":"")+(isNew&&state.source==="discard"?" no-return":""));
     b.type="button";b.dataset.cardId=c.id;b.setAttribute("aria-pressed",String(selected===c.id));b.onclick=()=>{if(state.result)return;selected=selected===c.id?null:c.id;hint="";render();$("hand").querySelector('[data-card-id="'+c.id+'"]')?.focus({preventScroll:true})};$("hand").appendChild(b)}
   const canShow=my&&!p.route&&(M.canSequence(p,r)||M.canDuplee(p,r));
-  $("exposeBtn").disabled=!M.initialOptions(state,0).length||M.exposed(p)>=3;
-  $("exposeBtn").hidden=!!p.route||p.draws>0;
   $("revealBtn").hidden=!!p.route;$("revealBtn").disabled=!canShow;$("revealBtn").textContent=canShow?(M.canSequence(p,r)&&M.canDuplee(p,r)?"Show ready":M.canSequence(p,r)?"Show sequences":"Show Duplees"):"Show";
   $("declareBtn").disabled=!discard||!p.route;$("declareBtn").classList.toggle("green",!!(discard&&p.route&&M.finishPlan(state,0,selected)));
   $("throwBtn").disabled=!discard||selected===null||!M.canDiscard(state,0,selected);
@@ -1288,7 +1346,20 @@ function render(){
   renderTableResult();persist();syncDrawClock();v10Render(draw,discard);
 }
 function changed(message=""){selected=null;arranged.clear();hint=message;if(v10Auto&&!state.result)doArrange();else render();if(state.result)completeRound();else schedule()}
-function schedule(){clearTimeout(timer);if(!state||state.result||state.active===0||$("game").hidden||!$("overlay").hidden||document.hidden)return;const token=serial;timer=setTimeout(()=>{if(token!==serial||!state||state.result||!$("overlay").hidden||document.hidden)return;
+let openingTimer=null;
+function presentOpening(){
+  const i=state.active,p=state.players[i];
+  if(state.phase!=="draw"||p.draws||p.route||M.exposed(p)>=3)return false;
+  const groups=M.autoExposeOpening(state,i);
+  if(!groups.length)return false;
+  v10Tone("opening");
+  if(i===0){selected=null;arranged.clear();hint="Opening Tannela shown automatically. Draw a card."}
+  render();
+  modal(names[i]+" · Opening Tannela",'<div class="opening-cards">'+groups.map(cards=>'<div>'+groupedHTML([{cards}])+'</div>').join("")+'</div><p>'+escapeHtml(names[i])+' showed '+groups.length+' dealt '+(groups.length===1?"Tannela":"Tannelas")+' before drawing.</p>',[]);
+  openingTimer=setTimeout(closeModal,1650+450*(groups.length-1));
+  return true;
+}
+function schedule(){clearTimeout(timer);if(!state||state.result||$("game").hidden||!$("overlay").hidden||document.hidden||presentOpening()||state.active===0)return;const token=serial;timer=setTimeout(()=>{if(token!==serial||!state||state.result||!$("overlay").hidden||document.hidden)return;
   const i=state.active,from=rectOf($("bots").querySelector('[data-player="'+i+'"] .avatar'));M.botTurn(state,i);selected=null;hint="";render();if(state.result)completeRound();else{const pile=$("discardPile");flyCard(from,pile,pile,Math.min(260,Math.max(90,Number(state.rules.speed)||500)));schedule()}},Number(state.rules.speed)||500)}
 function draw(source,auto=false){if(!state||state.result)return;const from=rectOf($(source==="stock"?"drawBtn":"discardPile")),ok=M.draw(state,0,source);if(ok||state.result){if(auto&&ok)M.log(state,"Time expired — you drew from stock automatically.");const id=state.drawn;changed(auto&&ok?"Time expired. Stock card drawn automatically. Choose a card to discard. Missed deadlines: "+state.missedActions+"/3.":"");if(ok){const target=$("hand").querySelector('[data-card-id="'+id+'"]');flyCard(from,target,target)}}else{hint="That pile is not available for your turn.";render()}}
 function doDiscard(){const from=selected===null?null:rectOf($("hand").querySelector('[data-card-id="'+selected+'"]'));if(M.discard(state,0,selected)){changed();const pile=$("discardPile");flyCard(from,pile,pile)}else{hint="Select a legal card to discard.";render()}}
@@ -1301,7 +1372,6 @@ function openShow(){const p=own(),r=state.rules,seq=M.canSequence(p,r),dub=M.can
   if(seq)options.push({route:"sequence",title:"Sequence route",info:"Lock three pure groups. Finish with four more groups.",groups:groups.map(cards=>({cards}))});
   if(dub)options.push({route:"duplee",title:"Duplee route",info:"Lock seven genuine pairs. Complete an eighth pair to win.",groups:pairs.map(cards=>({cards}))});
   modal("Choose your show",'<p>Shown cards are locked for the rest of the round. The route cannot be changed.</p><div class="rule-grid">'+options.map(o=>'<button class="rule-option" data-route="'+o.route+'"><strong>'+o.title+'</strong><span>'+o.info+'</span><div class="group-preview">'+groupedHTML(o.groups)+'</div></button>').join("")+'</div>',[{text:"Cancel",click:closeModal}]);$("modalBody").querySelectorAll("[data-route]").forEach(b=>b.onclick=()=>{if(M.show(state,0,b.dataset.route)){closeModal();selected=null;arranged.clear();hint=own().seen?"Maal is now visible.":"Choose a discard to reveal Maal.";render()}else{closeModal();hint="Maal is not available from the remaining stock.";render()}})}
-function openExpose(){const gs=M.initialOptions(state,0);if(!gs.length)return;modal("Opening Tannela",'<p>Choose a Tannela from your original deal to lock it before drawing. It qualifies for the opening Tannela bonus under your table rules.</p><div class="rule-grid">'+gs.map((g,i)=>'<button class="rule-option" data-tan="'+i+'"><strong>'+escapeHtml(M.name(g[0]))+' Tannela</strong><div class="group-preview">'+groupedHTML([{cards:g,initial:true}])+'</div></button>').join("")+'</div>',[{text:"Cancel",click:closeModal}]);$("modalBody").querySelectorAll("[data-tan]").forEach(b=>b.onclick=()=>{if(M.expose(state,0,gs[+b.dataset.tan].map(c=>c.id))){closeModal();selected=null;arranged.clear();hint="Opening Tannela locked. It counts toward your three pure groups.";render()}})}
 function doDeclare(){let plan=M.finishPlan(state,0,selected);if(!plan&&selected===null)plan=M.finishPlan(state,0);if(!plan){hint=own().route==="duplee"?"No legal eighth Duplee with that discard.":"The remaining hand cannot yet be divided into four valid groups with that discard.";render();return}
   modal("Declare winning hand",'<p>Final discard: <strong>'+escapeHtml(M.name(plan.discard))+'</strong>.</p><div class="group-preview">'+groupedHTML(plan.groups.map(cards=>({cards})))+'</div><p>All required combinations are valid.</p>',[{text:"Cancel",click:closeModal},{text:"Finish round",primary:true,click:()=>{closeModal();if(M.declare(state,0,plan.discard.id)){render();completeRound()}}}])}
 function completeRound(){if(!state?.result)return;clearTimeout(timer);
@@ -1316,20 +1386,20 @@ function showResult(){const x=state.result;if(!x)return;const won=x.winner===0,e
 function showScores(){if(state.result){showResult();return}modal("Match scores",'<p>Round '+state.round+' of '+state.rules.rounds+' · '+modeName(state.rules.mode)+' mode</p><div class="table-wrap"><table class="results-table"><thead><tr><th>Player</th><th>Total points</th></tr></thead><tbody>'+state.totals.map((v,i)=>'<tr><td>'+names[i]+'</td><td class="'+scoreClass(v)+'">'+plus(v)+'</td></tr>').join("")+'</tbody></table></div>')}
 function maalGuide(){if(!state||!currentMaal())return;const t=state.tiplu,r=state.rules,types=[["Tiplu",M.name(t),"3 / "+r.doubleTiplu],["Jhiplu",M.RANKS[t.r===1?13:t.r-1]+M.SUITS[t.s],"2 / 5 / 10"],["Poplu",M.RANKS[t.r===13?1:t.r+1]+M.SUITS[t.s],"2 / 5 / 10"],["Alter",M.RANKS[t.r]+M.SUITS[(t.s+2)%4],r.alter?"5 / 15 / 25":"0"],["Ordinary joker",M.RANKS[t.r]+" (other colour)","0"],["Lamphe","✦ L","5 / 15 / 25"],["Master","★ M","10"],["Marriage","Jhiplu + Tiplu + Poplu","10 / 30"]];
   modal("Maal guide · "+M.name(t),'<p>Gold outlines mark point cards. Blue outlines mark ordinary jokers. Both may substitute in secondary sequences or trials.</p><div class="table-wrap"><table class="results-table"><thead><tr><th>Card type</th><th>Card</th><th>Points (1 / 2 / 3)</th></tr></thead><tbody>'+types.map(x=>'<tr>'+x.map(y=>'<td>'+escapeHtml(y)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div><p>Current hand: '+M.playerScore(own(),state.tiplu,r).points+' raw Maal, including locked groups.</p>')}
-function modal(title,html,actions=[{text:"Close",primary:true,click:closeModal}],wide=false){if($("overlay").hidden)modalFocus=document.activeElement;$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("overlay").querySelector(".modal").classList.toggle("wide",wide);$("modalActions").innerHTML="";for(const a of actions){let b=document.createElement("button");b.className="btn "+(a.primary?"primary":"ghost");b.textContent=a.text;b.onclick=a.click;$("modalActions").appendChild(b)}$("overlay").hidden=false;clearTimeout(timer);syncDrawClock();$("modalActions").querySelector("button")?.focus()}
-function closeModal(){cancelJoining();$("overlay").hidden=true;syncDrawClock();schedule();modalFocus?.focus?.({preventScroll:true})}
-function rules(){modal("Marriage rules · म्यारिज",'<p><strong>160 cards:</strong> three standard decks, three Lamphe (5 points each, 15 for two, 25 for three) and one Master Card (10 points). Each player starts with 21 cards.</p><h3>Primary round</h3><ol><li>Draw from stock or the top discard, then throw one card. You may not throw back the exact discard you picked. By default you have five seconds to choose a draw; if you run out of time, the stock is drawn automatically. The discard decision is untimed. You can adjust or disable the draw timer in Settings.</li><li>Expose a dealt Tannela before your first draw for its bonus. Show three genuine sequences or Tannelas, or seven identical pairs. The first show selects the shared, hidden Tiplu.</li><li>The Master may fill a gap in a primary sequence if enabled. Lamphe cards are not primary substitutes. No wild may manufacture a Tannela or Duplee.</li><li>Shown cards are locked. See Maal immediately or after your discard, depending on your table settings.</li></ol><h3>Secondary round</h3><p>Tiplu, same-rank cards, adjacent cards in Tiplu’s suit, Lamphe and Master are wild. Build four more three-card groups on the sequence route; or one more true pair on the Duplee route. Discard a final card and declare. Aces can be low or high but cannot wrap in a sequence.</p><h3>Scoring</h3><p>Each player receives number of players × recognized Maal − total recognized Maal, plus game points. Opponents pay the winner 3 when seen, 10 when unseen, plus 5 for a Duplee win. Murder zeros unseen Maal; Kidnap transfers it to the winner; Classic counts everyone.</p><p>Our default opening Tannela scores: ordinary 5, ordinary joker 10, Jhiplu/Poplu 20, Alter 35 and Lamphe 45; +5 for each additional opening Tannela. A marriage scores 10 (two score 30). Every physical card is scored once; the highest valid non-overlapping Maal total is selected. Master always scores 10 when recognized.</p><p>House rules vary; configure your table from Settings. Rule references: <a href="https://www.pagat.com/rummy/marriage.html" target="_blank" rel="noopener">Pagat</a>, <a href="https://nepali.games/marriage/how-to-play" target="_blank" rel="noopener">Nepali Games</a> and <a href="https://bhoos.games/blog/learn-to-play-the-best-marriage-card-game/" target="_blank" rel="noopener">Bhoos</a>.</p>')}
+function modal(title,html,actions=[{text:"Close",primary:true,click:closeModal}],wide=false){clearTimeout(openingTimer);openingTimer=null;if($("overlay").hidden)modalFocus=document.activeElement;$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("overlay").querySelector(".modal").classList.toggle("wide",wide);$("modalActions").innerHTML="";for(const a of actions){let b=document.createElement("button");b.className="btn "+(a.primary?"primary":"ghost");b.textContent=a.text;b.onclick=a.click;$("modalActions").appendChild(b)}$("overlay").hidden=false;clearTimeout(timer);syncDrawClock();$("modalActions").querySelector("button")?.focus()}
+function closeModal(){clearTimeout(openingTimer);openingTimer=null;cancelJoining();$("overlay").hidden=true;syncDrawClock();schedule();modalFocus?.focus?.({preventScroll:true})}
+function rules(){modal("Marriage rules · म्यारिज",'<p><strong>160 cards:</strong> three standard decks, three Lamphe (5 points each, 15 for two, 25 for three) and one Master Card (10 points). Each player starts with 21 cards.</p><h3>Primary round</h3><ol><li>Draw from stock or the top discard, then throw one card. You may not throw back the exact discard you picked. By default you have five seconds to choose a draw; if you run out of time, the stock is drawn automatically. The discard decision is untimed. You can adjust or disable the draw timer in Settings.</li><li>Up to three dealt Tannelas are shown and locked automatically before each player’s first draw. Show three genuine sequences or Tannelas, or seven identical pairs. The first show selects the shared, hidden Tiplu.</li><li>The Master may fill a gap in a primary sequence if enabled. Lamphe cards are not primary substitutes. No wild may manufacture a Tannela or Duplee.</li><li>Shown cards are locked. See Maal immediately or after your discard, depending on your table settings.</li></ol><h3>Secondary round</h3><p>Tiplu, same-rank cards, adjacent cards in Tiplu’s suit, Lamphe and Master are wild. Build four more three-card groups on the sequence route; or one more true pair on the Duplee route. Discard a final card and declare. Aces can be low or high but cannot wrap in a sequence.</p><h3>Scoring</h3><p>Each player receives number of players × recognized Maal − total recognized Maal, plus game points. Opponents pay the winner 3 when seen, 10 when unseen, plus 5 for a Duplee win. Murder zeros unseen Maal; Kidnap transfers it to the winner; Classic counts everyone.</p><p>Our default opening Tannela scores: ordinary 5, ordinary joker 10, Jhiplu/Poplu 20, Alter 35 and Lamphe 45; +5 for each additional opening Tannela. A marriage scores 10 (two score 30). Every physical card is scored once; the highest valid non-overlapping Maal total is selected. Master always scores 10 when recognized.</p><p>House rules vary; configure your table from Settings. Rule references: <a href="https://www.pagat.com/rummy/marriage.html" target="_blank" rel="noopener">Pagat</a>, <a href="https://nepali.games/marriage/how-to-play" target="_blank" rel="noopener">Nepali Games</a> and <a href="https://bhoos.games/blog/learn-to-play-the-best-marriage-card-game/" target="_blank" rel="noopener">Bhoos</a>.</p>')}
 function settingsForm(){const fields=[["players","Players",[2,3,4,5]],["rounds","Rounds per match",[1,3,5,10]],["mode","Maal settlement",[["murder","Murder"],["kidnap","Kidnap"],["classic","Classic"]]],["difficulty","Computer difficulty",[["easy","Easy"],["normal","Normal"],["hard","Hard"]]],["speed","Turn speed",[[900,"Relaxed"],[500,"Normal"],[160,"Fast"]]],["drawSeconds","Draw / discard time (each)",[[8,"8 seconds"],[10,"10 seconds"],[15,"15 seconds"],[0,"No limit"]]],["revealTiming","Reveal after showing",[["after","After discard"],["immediate","Immediately"]]],["alter","Alter scores",[["true","On"],["false","Off"]]],["masterPrimary","Master in primary sequence",[["true","Allowed"],["false","Not allowed"]]],["lamphePairs","Two Lamphe form a Duplee",[["true","Allowed"],["false","Not allowed"]]],["seenWildDiscard","Seen player takes wild discard",[["false","Not allowed"],["true","Allowed"]]],["doubleTiplu","Two Tiplu points",[7,8]],["lampheTannela","Opening Lamphe Tannela",[35,45]],["initialTannelaRequiresSeen","Opening Tannela needs seen",[["true","Yes"],["false","No"]]],["unseenSpecial","Unseen retain special Maal",[["false","No"],["true","Yes"]]],["stockRule","When stock is empty",[["reshuffle","Reshuffle"],["end","End round"]]]];
   modal("Table settings",'<p>Game rules apply to the next new match. The draw timer applies to resumed matches too. The deck always has 160 cards, including the 10-point Master.</p><div class="settings-grid">'+fields.map(([key,label,options])=>'<div class="setting-row"><label for="setting-'+key+'">'+label+'</label><select id="setting-'+key+'">'+options.map(v=>{let [value,txt]=Array.isArray(v)?v:[v,v];return '<option value="'+value+'">'+txt+'</option>'}).join("")+'</select></div>').join("")+'</div>',[{text:"Defaults",click:()=>{for(const [k] of fields)$("setting-"+k).value=String(M.DEFAULTS[k])}},{text:"Cancel",click:closeModal},{text:"Save settings",primary:true,click:()=>{for(const [k] of fields){let v=$("setting-"+k).value;settings[k]=typeof M.DEFAULTS[k]==="boolean"?v==="true":typeof M.DEFAULTS[k]==="number"?Number(v):v}write(STORAGE+"-settings",settings);closeModal()}}],true);
   for(const [k] of fields)$("setting-"+k).value=String(settings[k]);
 }
 function askNew(fast){const proceed=()=>fast?startMatch(true):openRooms();if(!saved||saved.state?.result&&saved.state.round>=saved.state.rules.rounds){proceed();return}modal("Start a new match?","<p>Your saved match will be replaced when the new deal begins. Your statistics will remain.</p>",[{text:"Cancel",click:closeModal},{text:"Continue",primary:true,click:()=>{closeModal();proceed()}}])}
-function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.10.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.18.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $("talkBtn").onclick=()=>openTalk();$("roundHistoryBtn").onclick=openRoundHistory;$("playBtn").onclick=$("classicBtn").onclick=()=>askNew(false);$("quickBtn").onclick=()=>askNew(true);$("resumeBtn").onclick=resume;
 $("onlineBtn").onclick=()=>modal("Friends' room","<p>Online multiplayer and private rooms are planned for a later release. In the current version you can select a practice room, join computer opponents and play a complete match offline.</p>");
 $("ruleFoot").onclick=$("rulesBtn").onclick=$("gameRules").onclick=rules;$("settingsBtn").onclick=settingsForm;
 $("statsBtn").onclick=()=>modal("Your statistics",'<div class="stat-box"><div><b>'+stats.rounds+'</b>Rounds played</div><div><b>'+stats.wins+'</b>Rounds won</div><div><b>'+stats.matchWins+'</b>Matches won</div><div><b>'+plus(stats.net)+'</b>Total points</div></div><p>Statistics and match progress are saved on this device.</p>',[{text:"Round history",click:openRoundHistory},{text:"Close",primary:true,click:closeModal}]);
-$("drawBtn").onclick=()=>draw("stock");$("discardPile").onclick=()=>draw("discard");$("maalPile").onclick=maalGuide;$("throwBtn").onclick=doDiscard;$("revealBtn").onclick=openShow;$("exposeBtn").onclick=openExpose;$("arrangeBtn").onclick=doArrange;$("declareBtn").onclick=doDeclare;
+$("drawBtn").onclick=()=>draw("stock");$("discardPile").onclick=()=>draw("discard");$("maalPile").onclick=maalGuide;$("throwBtn").onclick=doDiscard;$("revealBtn").onclick=openShow;$("arrangeBtn").onclick=doArrange;$("declareBtn").onclick=doDeclare;
 $("sortSuit").onclick=()=>{sortMode="suit";arranged.clear();sortCards(own().hand);hint="";render()};$("sortRank").onclick=()=>{sortMode="rank";arranged.clear();sortCards(own().hand);hint="";render()};
 $("leaveBtn").onclick=leave;$("newBtn").onclick=()=>askNew(quick);$("scoreBtn").onclick=showScores;$("historyBtn").onclick=()=>modal("Table log","<ol>"+state.history.map(s=>"<li>"+escapeHtml(s)+"</li>").join("")+"</ol>");$("downloadBtn").onclick=download;
 $("overlay").onclick=e=>{if(e.target===$("overlay"))closeModal()};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("overlay").hidden)closeModal()});
@@ -1341,11 +1411,11 @@ try{v10Sound=localStorage.getItem("marriage-sound")!=="off"}catch(e){}
 function unlockSound(){if(!v10Sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;v10Audio ||= new A();if(v10Audio.state==="suspended")v10Audio.resume().catch(()=>{})}catch(e){}}
 document.addEventListener("pointerdown",unlockSound,true);document.addEventListener("keydown",unlockSound,true);
 function v10Tone(type="preview"){
- if(!v10Sound||document.hidden)return;try{unlockSound();const a=v10Audio;if(!a)return;const now=a.currentTime,t=Math.max(now+.012,Math.min(v10AudioTail,now+.65));let end=t;
+ if(!v10Sound||document.hidden)return;try{unlockSound();const a=v10Audio;if(!a)return;const now=a.currentTime,t=type==="opening"?now+.012:Math.max(now+.012,Math.min(v10AudioTail,now+.65));let end=t;
  function note(f,offset,d=.13,vol=.075){const o=a.createOscillator(),g=a.createGain(),at=t+offset;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(a.destination);o.start(at);o.stop(at+d+.01);end=Math.max(end,at+d)}
  function card(offset,d=.075,vol=.13,cut=1800){const n=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const b=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();b.buffer=n;f.type="bandpass";f.frequency.value=cut;f.Q.value=.65;g.gain.value=vol;b.connect(f);f.connect(g);g.connect(a.destination);b.start(t+offset);end=Math.max(end,t+offset+d)}
  function melody(freqs,step=.105){freqs.forEach((f,i)=>note(f,i*step,.24,.065))}
- switch(type){case "deal":for(let i=0;i<14;i++)card(i*.055,.075,.17,1500+i%3*400);break;case "draw":card(0,.11,.13,2400);break;case "discard":card(0,.085,.25,950);note(125,.005,.065,.065);break;case "show":melody([392,494,587]);break;case "maal":melody([523,659,784,1047]);break;case "tannela":melody([659,784,988,1319],.085);break;case "win":melody([523,659,784,1047,784,1047],.12);break;case "finish":melody([392,494,587],.14);break;case "end":melody([440,330],.15);break;default:note(660,0,.16)}v10AudioTail=end+.025;
+ switch(type){case "deal":for(let i=0;i<14;i++)card(i*.055,.075,.17,1500+i%3*400);break;case "draw":card(0,.11,.13,2400);break;case "discard":card(0,.085,.25,950);note(125,.005,.065,.065);break;case "show":melody([392,494,587]);break;case "maal":melody([523,659,784,1047]);break;case "opening":card(0,.045,.32,3400);note(1175,0,.105,.095);note(1760,.065,.18,.075);break;case "tannela":melody([659,784,988,1319],.085);break;case "win":melody([523,659,784,1047,784,1047],.12);break;case "finish":melody([392,494,587],.14);break;case "end":melody([440,330],.15);break;default:note(660,0,.16)}v10AudioTail=end+.025;
  }catch(e){}
 }
 window.marriageSound=v10Tone;
