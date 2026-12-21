@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.21 Mobile · म्यारिज</title>
+<meta name="theme-color" content="#092924"><title>Marriage Nepal V10.22 Mobile · म्यारिज</title>
 <style>
 :root{color-scheme:dark;--bg:#081f20;--surface:#12332f;--line:#35625a;--gold:#f3c77c;--text:#f4f2e5;--muted:#9bb9ac;--green:#74d79e;--red:#b82c3e;--felt:#17694e;--shadow:0 16px 40px #00191580}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23564a 0,#0b2827 45%,#071c1e 100%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}button,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid transparent;transition:transform .15s,background .15s,border .15s}button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}button:focus-visible,select:focus-visible{outline:3px solid #f8d694;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}button:active:not(:disabled){transform:translateY(1px)}button[hidden],section[hidden],div[hidden]{display:none!important}
@@ -608,7 +608,7 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 .traditional-card .minimalist-face .card-index i{display:flex;align-items:center;justify-content:center;width:24cqw;height:24cqw;line-height:1;font-style:normal}
 .traditional-card .minimalist-face .card-index i svg{display:block;width:100%;height:100%;fill:currentColor}
 .traditional-card .central-suit{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-family:Arial,Helvetica,sans-serif;font-size:64cqw;line-height:1;font-weight:700;color:inherit;pointer-events:none}
-/* V10.21 — lower-weighted fan-deck composition. */
+/* V10.22 — lower-weighted fan-deck composition. */
 .traditional-card:not(.selected):has(.minimalist-face),
 .hero-card.traditional-card:has(.minimalist-face),
 .pile button.traditional-card:has(.minimalist-face){
@@ -651,7 +651,7 @@ body[data-table="saffron"]{--felt-center:#a77632;--felt-edge:#754b2c;--felt-dark
 /* Keep the discard rank and both suit symbols in the same ink as the hand. */
 #discardPile.traditional-card.red,
 .flight-card.traditional-card.red{color:#e31325;-webkit-text-fill-color:currentColor}
-</style><meta name="application-version" content="10.21"><style>html{-webkit-text-size-adjust:100%}
+</style><meta name="application-version" content="10.22"><style>html{-webkit-text-size-adjust:100%}
 #phoneMenu{display:none}
 @media(max-width:700px),(max-height:599px) and (orientation:landscape){
  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -839,6 +839,59 @@ body[data-table=newari]{--cloth:#984358;--shade:#531f32}
 .hero-actions{flex-wrap:wrap}
 .install-info p{font-size:15px;line-height:1.45;margin:12px 0}
 .install-info b,#cacheState{color:#f6ce88}
+</style><style>#game.reviewing .arena,#game.reviewing .hand-panel{display:none!important}
+#game.reviewing .game-stage{position:absolute;inset:0}
+#game.reviewing .felt{inset:8% 1% 6%}
+#roundBoard{position:absolute;inset:0;z-index:6;display:grid;grid-template-rows:8% 32% 25% 23% 12%;align-items:center;justify-items:center;color:#fff9e8;--u:clamp(11px,min(1.5vw,2.65dvh),19px);font-size:var(--u);line-height:1.15}
+#roundBoard button{font:inherit;color:inherit;padding:0;cursor:pointer;background:none;border:0;min-width:0}
+#roundBoard button:focus-visible{outline:3px solid white;outline-offset:3px}
+.rs-top{letter-spacing:.18em;color:#ffe1a3;font-size:.8em;font-weight:800}
+.rs-rivals,.rs-center,.rs-actions{display:flex;align-items:center;justify-content:space-evenly;width:94%}
+.rs-rivals{align-self:start;height:100%;align-items:flex-start}
+#roundBoard .rs-seat{display:grid;justify-items:center;gap:.32em;width:min(23%,15em);border-radius:1em}
+.rs-rivals:has(>:nth-child(3)) .rs-seat:is(:first-child,:last-child){align-self:end}
+.rs-id,.rs-maal,.rs-pay,.rs-summary span{display:flex;align-items:center;justify-content:center;gap:.4em}
+.rs-id{background:#092622f5;border-radius:3em;padding:0 1em 0 0;box-shadow:0 2px 6px #0005;text-align:left;border:1px solid #fff3}
+.rs-id small{display:block;color:#ffda86;font-variant-numeric:tabular-nums;font-size:.79em}
+.rs-head{width:clamp(30px,8dvh,68px);display:flex;border-radius:50%;overflow:hidden;border:2px solid #e6bf74}
+.rs-head svg{width:100%}
+.rs-win .rs-id{border-color:#ffdc74;box-shadow:0 0 0 2px #fdc25d,0 0 18px #ffcc5777;color:#ffdf85}
+.rs-maal{gap:.15em;white-space:nowrap}
+.rs-maal strong{background:#ffedbd;color:#533814;padding:.24em .45em;border-radius:.32em;font-size:.89em}
+#roundBoard .public-card{font:bold .96em Georgia;padding:.19em .21em;min-width:0;min-height:0;background:white;color:#14212a;border:none;border-radius:.25em}
+#roundBoard .public-card.red{color:#c41434}
+.rs-pay{background:#071e20ed;border-radius:.48em;padding:.35em .6em;white-space:nowrap;box-shadow:0 3px 6px #0003}
+.rs-pay b{font-size:1.1em}.rs-pay .plus{color:#73ffb2}.rs-pay .minus{color:#ff9689}
+.rs-pay span{border-left:1px solid #ffffff60;padding-left:.5em;font-size:.87em}
+.rs-seat:hover .rs-pay{box-shadow:0 0 0 2px #ffe6ac}
+.rs-center{justify-content:center;gap:3vw}
+.rs-summary{display:grid;justify-items:center;gap:.38em}
+.rs-summary>strong{font:bold 2.1em Georgia;color:#ffefbf;text-shadow:0 2px 5px #00291b}
+.rs-summary span{background:#09353b;border:1px solid #fff4;border-radius:.6em;padding:.45em .75em;font-weight:650}
+.rs-summary i{height:1em;border-left:1px solid #fff5;margin:0 .25em}
+.rs-summary b{color:#ffdd85;font-size:1.16em}
+#roundBoard .rs-hand{width:94%;display:flex;gap:.8vw;align-items:center;justify-content:center;padding-right:calc(var(--cw) - 4vw);--cw:min(7.5vw,14.8dvh)}
+.rs-group{display:flex;min-width:0}.rs-slot{flex:1;min-width:0;display:flex}
+#roundBoard .rs-slot .mini-face{display:block;position:relative;width:var(--cw);min-width:var(--cw);height:auto;aspect-ratio:.7;border-radius:.52vw;box-shadow:-1px 0 2px #0005;overflow:hidden}
+.rs-actions{align-self:stretch;justify-content:center;background:#06191ee8;width:100%;gap:3vw;border-top:1px solid #ffd28555}
+#roundBoard .rs-actions button{width:20%;font-weight:700;min-height:32px}
+#roundBoard #continueRoundBtn{background:linear-gradient(#46df97,#1ebc78);border-radius:.56em;color:#052e24;font-weight:850;font-size:1.18em;height:76%;width:min(34%,16em);box-shadow:inset 0 1px #c4ffe2,0 3px #09734a}
+@media(orientation:portrait){
+ #roundBoard{grid-template-rows:7% 40% 21% 22% 10%;--u:clamp(11px,3.2vw,17px)}
+ .rs-rivals{display:grid;grid-template-columns:repeat(2,1fr);align-items:center;justify-items:center}
+ #roundBoard .rs-seat{width:100%;align-self:center}
+ .rs-head{width:3em}.rs-center{display:grid;grid-template-columns:1fr 1fr}
+ .rs-summary span{font-size:.82em;flex-wrap:wrap}.rs-summary>strong{font-size:1.55em}
+ #roundBoard .rs-hand{--cw:min(11vw,7dvh);overflow-x:auto;justify-content:start;padding:5px 0}
+ .rs-group{min-width:calc(6vw * 3)}.rs-slot{min-width:5.6vw}.rs-group:last-child{margin-right:6vw}
+}
+#game.reviewing{height:100dvh;min-height:100dvh}
+#roundBoard .rs-slot .mini-face{max-width:none;padding:0;flex:none}
+@media(orientation:landscape) and (max-height:360px){
+ #roundBoard{--u:10px}
+ .rs-head{width:26px}
+ #roundBoard .rs-seat{gap:2px}
+}
 </style></head>
 <body>
 <div class="app">
@@ -851,7 +904,7 @@ body[data-table=newari]{--cloth:#984358;--shade:#531f32}
 <div class="section-head"><h2>Table collection</h2><span id="themeSelectionLabel">Emerald Chautari</span></div><div class="theme-grid" id="lobbyThemes"></div>
 <div class="lobby-foot"><span>Just for fun · No real-money wagering</span><div><button class="textbtn" id="ruleFoot">Practice rules</button><button class="textbtn" id="roundHistoryBtn">Round history</button><button class="textbtn" id="downloadBtn">Download HTML</button></div></div>
 </section>
-<section id="game" hidden="">
+<section id="game" hidden=""><section id="roundBoard" hidden aria-label="Round results"></section>
 <div class="game-heading"><div class="heading-left"><button class="btn ghost small" id="leaveBtn" aria-label="Return to lobby">‹</button><button id="boardLog" class="btn ghost small">Log</button><div><h2 id="tableTitle">Chautari</h2><p id="roundLabel" class="round-banner">Round 1 · 5 players</p></div></div><button class="btn ghost small" id="phoneMenu" aria-haspopup="dialog" aria-label="Table menu">☰</button><div class="game-controls" id="tableControls"><button class="coin-wallet-btn" id="gameCoins" aria-label="Open coin shop"><span class="coin-symbol" aria-hidden="true">♠</span><b class="coin-balance">500</b><span class="coin-add" aria-hidden="true">+</span></button><button class="btn ghost small" id="tableThemeBtn">Table</button><button class="btn ghost small" id="gameRules">Rules</button><button class="btn ghost small" id="scoreBtn">Scores</button><button class="btn ghost small" id="newBtn">New match</button></div></div>
 <div class="game-stage"><div class="felt" aria-hidden="true"><div class="table-insignia">♠<span>Marriage Nepal</span></div></div><div class="arena"><div class="player-row" id="bots"></div><div class="middle"><div class="turn-row"><div class="turn-label" id="turnLabel" role="status">Your turn — draw a card</div><div id="drawClock" class="draw-clock" role="timer" aria-label="Draw / discard time (each)" hidden=""><span class="clock-track" aria-hidden="true"><span class="clock-fill"></span></span><strong id="drawClockText">15s</strong></div></div><div class="piles" id="tablePiles"><div class="pile"><button id="drawBtn" class="deckback" aria-label="Draw from the stock"></button><span id="stockText">Stock</span><span class="draw-caption" id="stockChoice" hidden="">Draw stock</span></div><div class="pile"><button id="discardPile" aria-label="Draw the top discard"></button><span id="discardText">Discard</span><span class="draw-caption" id="discardChoice" hidden="">Take discard</span></div><div class="pile"><button id="maalPile" class="hidden-maal" aria-label="Maal is hidden" disabled="">?</button><span id="maalText">Maal · hidden</span></div></div><div class="v10-draw-actions" id="v10Draw" hidden><button class="btn green" id="v10Stock">Draw stock · तान्नुहोस्</button><button class="btn ghost" id="v10Take">Take discard · फालेको</button></div><div id="tableResult" class="table-result" hidden=""></div><p class="arena-message" id="arenaMessage">Make three pure groups to reveal the maal.</p></div></div>
 
@@ -1444,7 +1497,7 @@ function sortCards(hand,mode=sortMode){return hand.sort((a,b)=>{if(a.kind!=="nor
 function currentMaal(){return own().seen||state.result?state.tiplu:null}
 function knownKind(c){return M.kind(c,currentMaal(),state.rules)}
 function cardClass(c){let cls=c.kind==="normal"?c.s===1||c.s===3?"red":"":c.kind==="master"?"master":"special";if(currentMaal()){const k=knownKind(c);if(!["ordinary","joker"].includes(k))cls+=" positive-maal";else if(k==="joker")cls+=" ordinary-joker"}return cls}
-// V10.21: lower-weighted fan-deck composition with original vector court figures.
+// V10.22: lower-weighted fan-deck composition with original vector court figures.
 function faceMarkup(c,mark=""){
   const normal=c.kind==="normal",rank=normal?M.RANKS[c.r]:c.kind==="lamphe"?"L":"W",suit=normal?M.SUITS[c.s]:c.kind==="lamphe"?"✦":"★";
   const suitPaths={"♦":"M12 0 Q17 7 24 12 Q17 17 12 24 Q7 17 0 12 Q7 7 12 0Z","♥":"M12 24C9 20 0 13 0 7C0 0 8-2 12 5C16-2 24 0 24 7C24 13 15 20 12 24Z","♠":"M12 0C9 5 0 10 0 15C0 22 8 23 11 17Q10 21 7 24H17Q14 21 13 17C16 23 24 22 24 15C24 10 15 5 12 0Z","♣":"M12 0C5 0 4 7 8 11C0 7-3 19 4 21C7 22 10 20 11 17Q10 21 7 24H17Q14 21 13 17C14 20 17 22 20 21C27 19 24 7 16 11C20 7 19 0 12 0Z"};
@@ -1522,14 +1575,37 @@ function opponentMarkup(q){
  const groups=visible.map(g=>'<span class="run">'+displayGroup(g).map(shortFace).join("")+'</span>').join("");
  return '<div class="player '+(state.active===i&&!row?'active':'')+'" data-player="'+i+'"><button class="seat" data-inspect="'+i+'" aria-label="Inspect '+names[i]+'"><span class="avatar">'+portrait(i)+'</span><span class="seat-info"><b>'+(won?'♛ ':'')+names[i]+'</b><span class="points '+(row?scoreClass(row.score):'')+'">'+plus(row?row.score:state.totals[i])+' pts</span>'+(row?'<small>Maal '+row.recognized+'</small>':'')+'</span>'+(groups&&!row?'<span class="runs">'+groups+'</span>':'')+'</button></div>';
 }
+function resultSeat(r){
+ const i=r.id,p=state.players[i],win=state.result.winner===i;
+ const cards=M.owned(p).filter(c=>!['ordinary','joker'].includes(M.kind(c,state.tiplu,state.rules))||p.groups.some(g=>g.initial&&g.cards.includes(c)));
+ const faces=cards.slice(0,3).map(shortFace).join('')+(cards.length>3?'<small>+'+(cards.length-3)+'</small>':'');
+ return `<button class="rs-seat ${win?'rs-win':''}" data-review="${i}" aria-label="View ${names[i]}’s hand and score">
+ <span class="rs-id"><span class="rs-head">${portrait(i)}</span><span><b>${win?'♛ ':''}${names[i]}</b><small>${r.coinBalance==null?'':coinText(r.coinBalance)+' coins'}</small></span></span>
+ <span class="rs-maal">${faces}<strong>Maal ${r.recognized}</strong></span>
+ <span class="rs-pay"><b class="${scoreClass(r.score)}">${plus(r.score)} coins</b><span>${plus(r.score)} pts ›</span></span></button>`;
+}
+function showRoundBoard(board,x,end){
+ const p=own(),groups=p.groups.map(g=>displayGroup(g));
+ if(p.hand.length)groups.push(p.hand);
+ const cards=groups.map(g=>'<span class="rs-group" style="flex:'+g.length+'">'+g.map(c=>'<span class="rs-slot">'+miniCard(c)+'</span>').join('')+'</span>').join('');
+ board.innerHTML=`<div class="rs-top">ROUND ${state.round} / ${state.rules.rounds}</div>
+ <div class="rs-rivals">${x.rows.slice(1).map(resultSeat).join('')}</div>
+ <div class="rs-center"><div class="rs-summary"><strong>${x.winner===null?'Round ended':x.winner===0?'You won!':names[x.winner]+' wins!'}</strong>
+ <span>Tiplu ${state.tiplu?shortFace(state.tiplu):'—'} <i></i> Total Maal <b>${x.totalMaal}</b></span></div>${resultSeat(x.rows[0])}</div>
+ <button class="rs-hand" aria-label="Review your cards and Maal" data-review="0">${cards}</button>
+ <div class="rs-actions"><button id="rsLobby">‹ Lobby</button><button id="continueRoundBtn">${end?'Play again':'Next round'} <span>›</span></button><button id="resultDetailsBtn">Full results</button></div>`;
+ board.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>inspectPlayer(+b.dataset.review));
+ $('rsLobby').onclick=leave;$('resultDetailsBtn').onclick=showResult;$('continueRoundBtn').onclick=nextRound;
+}
+
 function renderTableResult(){
   const x=state?.result,el=$("tableResult");el.hidden=!x;$("tablePiles").hidden=!!x;$("arenaMessage").hidden=!!x;
-  if(!x){el.innerHTML="";return}
-  const row=x.rows[0],end=state.round>=state.rules.rounds;
+  const board=$("roundBoard"),review=!!x&&!state.ousted;
+  $("game").classList.toggle("reviewing",review);
+  board.hidden=!review;el.hidden=!x||review;el.innerHTML="";board.innerHTML="";
+  if(!x)return;
   if(state.ousted){el.innerHTML='<div class="table-result-head"><strong>Removed from table</strong></div><p>Three missed action deadlines. Coin balances unchanged.</p><button class="btn primary" id="oustLobby">Return to lobby</button>';$("oustLobby").onclick=nextRound;return;}
-  el.innerHTML='<div class="table-result-head"><div><small>Round '+state.round+' of '+state.rules.rounds+'</small><strong>'+(state.ousted?"Removed · inactivity":x.winner===null?"Round ended":x.winner===0?"You won!":names[x.winner]+" wins")+'</strong></div><div class="table-result-tiplu"><span>Tiplu</span>'+(state.tiplu?shortFace(state.tiplu):'—')+'<span>Total Maal <b>'+x.totalMaal+'</b></span></div></div><div class="table-result-you"><button class="textbtn" id="myBreakdownBtn">Your Maal <b>'+row.recognized+'</b> · Breakdown</button><strong class="'+scoreClass(row.score)+'">'+plus(row.score)+' pts</strong>'+(row.coinBalance!=null?'<span class="earned-coins">'+plus(row.score)+' coins · '+coinText(row.coinBalance)+' total</span>':'')+'</div><div class="table-result-actions"><button class="btn ghost small" id="resultDetailsBtn">Full results</button><button class="btn primary" id="continueRoundBtn">'+(state.ousted?"Return to lobby":end?"New match":"Next round")+'</button></div>';
-  $("tableResult").classList.toggle("victory",x.winner===0);
-  $("myBreakdownBtn").onclick=()=>inspectPlayer(0);$("resultDetailsBtn").onclick=showResult;$("continueRoundBtn").onclick=nextRound;
+  showRoundBoard(board,x,state.round>=state.rules.rounds);
 }
 function rectOf(el){return el?.getBoundingClientRect()}
 function flyCard(origin,target,skin,duration=260){
@@ -1560,7 +1636,7 @@ function syncDrawClock(fromTick=false){
   if(fromTick&&view.expired){resetDrawClock();handleTurnTimeout();return}
   if(drawInterval===null)drawInterval=setInterval(()=>syncDrawClock(true),80);
 }
-/* V10.21: three missed action deadlines end the local practice match. */
+/* V10.22: three missed action deadlines end the local practice match. */
 function handleTurnTimeout(){
   if(!state||state.result||state.active!==0)return;
   const phase=state.phase;
@@ -1687,7 +1763,7 @@ function settingsForm(){const fields=[["players","Players",[2,3,4,5]],["rounds",
   for(const [k] of fields)$("setting-"+k).value=String(settings[k]);
 }
 function askNew(fast){const proceed=()=>fast?startMatch(true):openRooms();if(!saved||saved.state?.result&&saved.state.round>=saved.state.rules.rounds){proceed();return}modal("Start a new match?","<p>Your saved match will be replaced when the new deal begins. Your statistics will remain.</p>",[{text:"Cancel",click:closeModal},{text:"Continue",primary:true,click:()=>{closeModal();proceed()}}])}
-function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.21-mobile.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cleanSource],{type:"text/html"}));a.download="marriage-nepal-v10.22-mobile.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $("talkBtn").onclick=()=>openTalk();$("roundHistoryBtn").onclick=openRoundHistory;$("playBtn").onclick=$("classicBtn").onclick=()=>askNew(false);$("quickBtn").onclick=()=>askNew(true);$("resumeBtn").onclick=resume;
 $("onlineBtn").onclick=()=>modal("Friends' room","<p>Online multiplayer and private rooms are planned for a later release. In the current version you can select a practice room, join computer opponents and play a complete match offline.</p>");
 $("ruleFoot").onclick=$("rulesBtn").onclick=$("gameRules").onclick=rules;$("settingsBtn").onclick=settingsForm;
